@@ -2,7 +2,8 @@
 (() => {
   'use strict';
 
-  const CHARS = (window.BG3_CHARACTERS || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+  const sortKey = n => n.replace(/^[^A-Za-z0-9]+/, '');
+  const CHARS = (window.BG3_CHARACTERS || []).slice().sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
   const BY_NAME = new Map(CHARS.map(c => [c.name, c]));
   const LAUNCH_DAY = Math.floor(Date.UTC(2026, 10, 29) / 86400000); // puzzle #1
   const STORE_KEY = 'riddle-me-tav:v1';
@@ -61,9 +62,10 @@
     return n;
   };
   function avatar(c, cls = '') {
-    if (c && c.img) return el('img', { class: 'av ' + cls, src: c.img, alt: '', loading: 'lazy', decoding: 'async' });
+    // A gold hexagon with the portrait cut into it.
+    if (c && c.img) return el('span', { class: 'av ' + cls }, el('img', { src: c.img, alt: '', loading: 'lazy', decoding: 'async' }));
     const initials = c ? c.name.replace(/^(The|Lord|Lady|Fist|Harper) /, '').split(/\s+/).slice(0, 2).map(w => w[0]).join('') : '?';
-    return el('span', { class: 'av av-blank ' + cls, 'aria-hidden': 'true', text: initials });
+    return el('span', { class: 'av av-blank ' + cls, 'aria-hidden': 'true' }, el('b', { text: initials }));
   }
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -285,8 +287,11 @@
     const box = $('#result');
     if (!g.done) { box.hidden = true; return; }
     box.hidden = false;
+    box.classList.toggle('won', g.won);
+    box.classList.toggle('lost', !g.won);
     box.replaceChildren(
-      el('h2', { text: g.won ? 'Well rolled!' : 'Critical fail' }),
+      el('div', { class: 'roll', 'aria-hidden': 'true', text: g.won ? '20' : '1' }),
+      el('h2', { text: g.won ? 'Natural 20!' : 'Critical Fail' }),
       avatar(target, 'lg'),
       el('div', { class: 'who', text: target.name }),
       el('div', { class: 'facts', text: [target.title, target.race, target.class !== 'None' && target.class, fmt('factions', target) !== 'None' && fmt('factions', target), fmt('acts', target)].filter(Boolean).join(' · ') }),

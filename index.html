@@ -7,25 +7,46 @@
   <meta name="description" content="A daily Baldur's Gate 3 character guessing game with the full cast: companions, villains, merchants, bosses and oddballs from all three acts.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#120a18">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231a1426' stroke='%23d4a84b' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23d4a84b' font-family='serif'%3E%3F%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 104'%3E%3Cpolygon points='50,2 93,27 93,77 50,102 7,77 7,27' fill='%237a1c22' stroke='%23e6c06a' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='50,30 78,72 22,72' fill='%23b8323a' stroke='%23e6c06a' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
+  <canvas id="bg" aria-hidden="true"></canvas>
   <header class="top">
     <div class="brand">
-      <span class="sigil" aria-hidden="true">✦</span>
+      <svg class="d20" viewBox="0 0 100 104" aria-hidden="true">
+          <polygon class="f1" points="50,2 7,27 50,30"/>
+          <polygon class="f2" points="50,2 93,27 50,30"/>
+          <polygon class="f3" points="7,27 50,30 22,72"/>
+          <polygon class="f4" points="93,27 78,72 50,30"/>
+          <polygon class="f5" points="7,27 22,72 7,77"/>
+          <polygon class="f6" points="93,27 93,77 78,72"/>
+          <polygon class="f7" points="7,77 22,72 50,102"/>
+          <polygon class="f8" points="93,77 50,102 78,72"/>
+          <polygon class="f9" points="22,72 78,72 50,102"/>
+          <polygon class="f0" points="50,30 78,72 22,72"/>
+          <text x="50" y="63" text-anchor="middle">20</text>
+        </svg>
       <div>
-        <h1>Riddle Me, Tav</h1>
+        <h1>Riddle Me, <span>Tav</span></h1>
         <p class="tagline">Guess the Baldur's Gate 3 character, <span id="count-label">the whole cast</span></p>
       </div>
     </div>
     <nav class="top-actions">
-      <button class="icon-btn" id="btn-browse" title="Browse all characters" aria-label="Browse all characters">☰</button>
-      <button class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics">▥</button>
-      <button class="icon-btn" id="btn-help" title="How to play" aria-label="How to play">?</button>
+      <button class="icon-btn" id="btn-browse" title="Browse all characters" aria-label="Browse all characters">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6l2 2v14l-2-2H4zM20 4h-6l-2 2v14l2-2h6z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12l3-2v10M10.5 20V7l3-3v16M17 20V10l3 2v8"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-help" title="How to play" aria-label="How to play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3v.5M12 18.5v.5"/></svg>
+      </button>
     </nav>
   </header>
+  <div class="rule" aria-hidden="true"><i></i></div>
 
   <main>
     <section class="mode-bar" aria-label="Game mode">
@@ -91,11 +112,11 @@
     <h3>Classic</h3>
     <p>Guess a character. Each guess shows how its attributes compare to the hidden character:</p>
     <ul>
-      <li><b class="t-correct">Green</b>: exact match.</li>
-      <li><b class="t-partial">Amber</b>: partial match. The acts overlap, or the race is in the same family (an Elf and a Drow, say).</li>
-      <li><b class="t-wrong">Grey</b>: no match.</li>
+      <li><b class="t-correct">Emerald</b>: exact match.</li>
+      <li><b class="t-partial">Topaz</b>: partial match. The acts overlap, or the race is in the same family (an Elf and a Drow, say).</li>
+      <li><b class="t-wrong">Slate</b>: no match.</li>
     </ul>
-    <p>Faction, Region and Acts can hold several values. They show amber when some of them overlap. Race shows amber for related races, such as an Elf and a Drow, or two kinds of undead.</p>
+    <p>Faction, Region and Acts can hold several values. They show topaz when some of them overlap. Race shows topaz for related races, such as an Elf and a Drow, or two kinds of undead.</p>
     <p>A riddle hint unlocks after 5 guesses, and a lore hint after 8.</p>
     <h3>Riddle</h3>
     <p>Read the clue and name the character. Each wrong guess reveals a clearer clue.</p>
@@ -131,6 +152,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="bg.js"></script>
   <script src="data/characters.js"></script>
   <script src="app.js"></script>
 </body>
