@@ -1,0 +1,512 @@
+{
+ "Korrilla Hearthflame": [
+  "Gold on her skin, a contract in her pocket, and a sibling who keeps a very different house.",
+  "She is a dwarven warlock serving a devil, and sister to a woman named Hope.",
+  "You meet her across all three acts, from the goblin camp to Reithwin to the road near the city.",
+  "A gold dwarf agent of Raphael whose sister runs the House of Hope."
+ ],
+ "Kressa Bonedaughter": [
+  "She tends to the dead for a god of death, deep below the sky.",
+  "A human wizard of the Cult of Myrkul who holds a sanctum in the second act.",
+  "She is found in a sanctum north of the barracks inside the Mind Flayer Colony.",
+  "A Myrkul cultist with the title Mistress of Souls, found in the Mind Flayer Colony."
+ ],
+ "Esther": [
+  "A scholar's errand for something not yet hatched sends her down a dangerous road.",
+  "She belongs to a society of scholars and wants a githyanki egg retrieved.",
+  "You meet her on the Rosymorn Monastery Trail, and again at a lodge in the Lower City.",
+  "A human Society of Brilliance member who asks you to steal a githyanki egg."
+ ],
+ "Fireliia Jannath": [
+  "Her wedding plans have a missing guest of honor and a roof full of fine things.",
+  "She is an engaged noblewoman whose betrothed has fled, a painter of some fame.",
+  "She lives in an estate in the Lower City of Baldur's Gate in Act Three.",
+  "Lady fiancée of the painter Oskar Fevras."
+ ],
+ "Lae'zel": [
+  "Raised on blades and loyalty to a queen, she meets a parasite with fury and flinty pragmatism.",
+  "A warrior from the Astral Plane who wants to cure her tadpole and drags you toward a creche.",
+  "She is the first companion you can meet after the nautiloid crash, found fighting on the beach.",
+  "A githyanki fighter and Origin companion who often says her kind never beg."
+ ],
+ "Lakrissa": [
+  "She keeps watch over a roof and a leader's back, while a grove shelters her people.",
+  "A tiefling refugee in the Emerald Grove who works as a guard.",
+  "You find her standing guard above the leader's room in the Emerald Grove.",
+  "A tiefling ranger refugee standing guard above Zevlor's room."
+ ],
+ "Lann Tarv": [
+  "His wares are forged for a darkness he serves, yet the message he carries is meant for someone warm.",
+  "A bugbear who supplies armour and weapons to the cult that holds the towers.",
+  "He trades on the ground floor of Moonrise Towers in Act Two.",
+  "A bugbear armourer and paladin merchant at Moonrise Towers, tied to the Absolute."
+ ],
+ "Lorroakan": [
+  "A famed spellcaster in a tower that once belonged to another, with a shop below the tower.",
+  "He is a wizard with a reputation who owns a magic store in the Upper City.",
+  "He runs Sorcerous Sundries and lives in Ramazith's tower during Act Three.",
+  "The human proprietor of Sorcerous Sundries and wizard boss in the Upper City."
+ ],
+ "Lucretious": [
+  "She greets the crowd every night while something darker works beneath the greasepaint.",
+  "A high elven necromancer who runs a traveling show with a sinister side.",
+  "She is the ringmaster of the Circus of the Last Days at Rivington, outside the city.",
+  "Madam of the Circus of the Last Days, a necromancer called Bringer of the Night."
+ ],
+ "Lump": [
+  "Not all the big ones are slow, and this one reads between the lines.",
+  "An unusually intelligent ogre who keeps two lesser ogre companions with him.",
+  "He lurks in the ruined Blighted Village during Act One.",
+  "A clever ogre of the Blighted Village, found with two ogre friends."
+ ],
+ "Lyrthindor": [
+  "His loyalty is hidden beneath a smile, and the trial is not what he claims.",
+  "An elf serving Shar who hides his true allegiance from adventurers.",
+  "He is a secret Dark Justiciar you meet in the Gauntlet of Shar.",
+  "A hidden Dark Justiciar elf encountered in the Gauntlet of Shar."
+ ],
+ "Malus Thorm": [
+  "A surgeon whose patients never recover and whose hands are cold.",
+  "The undead medic of a house of healing, devoted to the goddess of loss.",
+  "He is a boss in Reithwin Town in Act Two, found in the House of Healing.",
+  "The undead master surgeon of Reithwin's House of Healing, a devoted follower of Shar."
+ ],
+ "Bakshi": [
+  "A prayer in a fortress where soldiers swap their faith for pay.",
+  "A human cleric wearing the colors of a mercenary company.",
+  "He serves the Flaming Fist at Wyrm's Rock Fortress in Act Three.",
+  "A human cleric of the Flaming Fist at Wyrm's Rock Fortress."
+ ],
+ "Nestor": [
+  "A hammer for hire who keeps the peace where the road meets the city.",
+  "A dwarven fighter in service of a mercenary company.",
+  "He serves the Flaming Fist at Rivington, just outside Baldur's Gate, in Act Three.",
+  "A dwarf of the Flaming Fist, titled Peacekeeper, stationed in Rivington."
+ ],
+ "Marcus Falgor": [
+  "He once wore a badge, then something wriggled into him and made a monster.",
+  "A former mercenary officer who became an elite agent of the Absolute.",
+  "He is a boss in the Shadow-Cursed Lands in Act Two, mutated beyond recognition.",
+  "A Flaming Fist veteran turned aberration, called Agent of the Absolute."
+ ],
+ "Mattis": [
+  "Small hands, honeyed tongue, and a talent for relieving travelers of the shiny.",
+  "A tiefling refugee who works scams for a gang of children.",
+  "He is found in the Emerald Grove, working for Mol's group of kids.",
+  "A tiefling con artist of the refugee children's gang led by Mol."
+ ],
+ "Mayrina": [
+  "Grief changed the shape of her family, and a lost husband still casts a shadow.",
+  "A widow whose brothers are named Demir and Johl.",
+  "You first meet her in the Sunlit Wetlands, and again in the Lower City in Act Three.",
+  "The widow of Connor Vinderblad."
+ ],
+ "Minsc": [
+  "A giant who takes counsel from the smallest of his companions and rushes to justice.",
+  "A ranger from Rashemen who swears his tiny hamster is his best advisor.",
+  "He becomes a companion in Act Three, found near the Counting House.",
+  "A mad Rashemaar ranger who consults his miniature giant space hamster."
+ ],
+ "Minthara": [
+  "Cold, ruthless, and in love with order, she pledges to a spider queen and a darker will.",
+  "A Lolth-sworn drow who only joins you if you take the goblins' side.",
+  "She commands the raid on the Emerald Grove and later joins you as a companion.",
+  "A drow paladin of Vengeance, leader at the Goblin Camp, called True Soul of the Absolute."
+ ],
+ "Mizora": [
+  "Her smile is polite, her hands are always on a contract.",
+  "An infernal agent who holds a young hero's soul as collateral.",
+  "She serves Zariel and acts as the infernal go-between in Wyll's pact.",
+  "A cambion in the service of the Archdevil Zariel and Wyll's infernal patron."
+ ],
+ "Mol": [
+  "She is small, loud, and runs a crew of urchins who answer to nobody.",
+  "A refugee child who leads a gang of other children.",
+  "You meet her in the Tiefling Hideout of the Emerald Grove in Act One.",
+  "The tiefling leader of the refugee children's gang in the Emerald Grove."
+ ],
+ "Monk's Manifestation": [
+  "A guardian that is no longer quite alive, haunting the mines.",
+  "A spectral monk bound to its place in the dwarven depths.",
+  "You can find this apparition in Grymforge during Act One.",
+  "A ghostly monk spirit in Grymforge."
+ ],
+ "Mystic Carrion": [
+  "Wrapped in old cloth and older power, he waits in the forgotten places of a city.",
+  "An undead mummy lord who dwells in the city of Baldur's Gate.",
+  "He is a boss found in the Lower City during Act Three.",
+  "A mummy lord boss in Baldur's Gate."
+ ],
+ "Mystra": [
+  "The weave bends to her and mortals pay for its tangles.",
+  "A goddess whose power hums through every spell cast in the world.",
+  "She can be met in person in Act Three, through the story of a certain wizard.",
+  "The Lady of Mysteries, goddess of magic."
+ ],
+ "Naaber": [
+  "He could talk the hind legs off a donkey and keeps no secret behind it.",
+  "An overly chatty human shopper.",
+  "He can be found in a garment shop on Wyrm's Crossing in Act Three.",
+  "A talkative human found in Carm's Garms."
+ ],
+ "Nere": [
+  "Buried alive and bitter, he still serves what put the worm in his head.",
+  "A drow bound to a hive-mind, sealed in by rubble.",
+  "He is a boss in Grymforge, trapped behind a cave-in.",
+  "A drow True Soul of the Absolute trapped in Grymforge."
+ ],
+ "Nettie": [
+  "She tends to the wounded in the shade of a great grove.",
+  "A young dwarven druid who studies under a famed healer.",
+  "She is an apprentice to First Druid Halsin in the Emerald Grove in Act One.",
+  "A dwarven druid and apprentice healer of the Emerald Grove."
+ ],
+ "Aylin": [
+  "A voice as silver as moonlight, grief rendered into song.",
+  "An aasimar knight who is the daughter of a goddess of the moon.",
+  "She appears in the Gauntlet of Shar in Act Two.",
+  "An aasimar paladin, daughter of Selune."
+ ],
+ "Nine-Fingers Keene": [
+  "She counts coins and secrets, and the name she goes by is one short of a full set.",
+  "A rogue who rules the thieves beneath the city streets.",
+  "She runs the Guild from the Undercity of Baldur's Gate in Act Three.",
+  "The human rogue who is Guildmaster of the Guild in Baldur's Gate."
+ ],
+ "Nocturne": [
+  "She grew up beside a girl who turned from the dark, and chose the dark herself.",
+  "A tiefling follower of Shar who knew a companion as a child.",
+  "She is the quartermistress of the Cloister of Sombre Embrace in Act Three.",
+  "A tiefling Sharran and Shadowheart's childhood friend."
+ ],
+ "Nym Orlith": [
+  "She sells company, and her twin keeps the other half of the trade.",
+  "A drow of the Seldarine who works with her twin brother.",
+  "You find her at Sharess' Caress in Wyrm's Crossing in Act Three.",
+  "A drow wizard working at Sharess' Caress alongside her twin."
+ ],
+ "Oliver": [
+  "A child's laughter in a house that should not hold children.",
+  "A mysterious boy who is tied to the shadows of the land.",
+  "You find him in the House in Deep Shadows in Act Two.",
+  "A tiefling boy, the shadowed spirit of the cursed land."
+ ],
+ "Omeluum": [
+  "Soft-spoken, tentacled, and gentler than his kin ought to be.",
+  "A scholar who studies the weird life under the surface and offers goods.",
+  "He and Blurg study Underdark flora and fauna for the Society of Brilliance.",
+  "A friendly mind flayer trader."
+ ],
+ "Orin": [
+  "Knives are her words and chaos her quiet joy.",
+  "One of the heads of a cult and a murderous child of a dead god.",
+  "She is the Chosen of Bhaal, and a main antagonist from Act Two.",
+  "The Chosen of Bhaal, a murderous cult leader."
+ ],
+ "Orpheus": [
+  "A crown that was never worn, a mind that is no longer his own.",
+  "A captive royal who is the key to a warrior's quest.",
+  "He is central to Lae'zel's personal quest in Act Three, appearing on the Astral Plane.",
+  "The githyanki heir apparent, a prince called of the comet."
+ ],
+ "Oskar Fevras": [
+  "His brushes are famous, but he has been forced into hiding and into debt.",
+  "An artist fleeing a wedding who has fallen in with smugglers.",
+  "He is first found on the Risen Road in Act One and again in the Lower City.",
+  "A human painter and bard who fled his fiancee and was taken by the Zhentarim."
+ ],
+ "Owlbear Cub": [
+  "Hatched among feathers and fur, he eats heartily and cuddles fiercely.",
+  "A baby beast nesting with its mother.",
+  "You find it in a nest in the forest, and it may follow you to camp.",
+  "A fluffy beast cub from the forest nest who can join your camp."
+ ],
+ "Pandirna": [
+  "Her post is boring but she grips it tightly, because crates matter.",
+  "A tiefling refugee who guards supplies.",
+  "She guards the crates in the Storage shack of the Emerald Grove.",
+  "A tiefling fighter who guards the grove's supplies."
+ ],
+ "Phase": [
+  "A small man with a big kick who stands where the guild asks him to.",
+  "A gnome monk employed as hired muscle.",
+  "He guards the southwestern corner of the Guildhall in Act Three.",
+  "A rock gnome monk Zhent working for the Guild and Nine-Fingers Keene."
+ ],
+ "Ptaris": [
+  "A prodigy born where no one will hold his hand, now far from home.",
+  "A young githyanki who only appears if a certain egg is delivered.",
+  "He is in the Society of Brilliance Lodge in the Lower City if you gave the egg to Esther.",
+  "The githyanki prodigy hatched from the stolen egg."
+ ],
+ "Raphael": [
+  "A host with a velvet voice, and everyone eventually signs.",
+  "A devil who first masquerades as a human stranger.",
+  "He tempts you into pacts and keeps a house in the Hells.",
+  "The cambion devil who owns the House of Hope."
+ ],
+ "Roah Moonglow": [
+  "A sly smile and goods from the Zhentarim, always one step ahead.",
+  "A halfling merchant working for a shady organization.",
+  "You first meet him in the Shattered Sanctum at the goblin camp.",
+  "A halfling Zhentarim trader and bard."
+ ],
+ "Rolan": [
+  "A pupil with spells in his head and a rendezvous with destiny at a school.",
+  "A tiefling who wants to become a wizard and travels with two siblings.",
+  "He starts in the Emerald Grove, bound for a prestigious apprenticeship in the city.",
+  "A tiefling wizard-in-training from the refugees."
+ ],
+ "Rugan": [
+  "Cornered in the dark, he fights packs of beasts alone.",
+  "A Zhentarim agent pinned down by gnolls.",
+  "He is trapped in a cave on the Risen Road, fighting Flind's gnoll pack.",
+  "A Zhentarim ranger besieged by gnolls on the Risen Road."
+ ],
+ "Sarevok Anchev": [
+  "A legend returns from the dead for a second ending.",
+  "A legendary child of the Lord of Murder, once the villain of an earlier game.",
+  "He is the Justice of the Murder Tribunal in the Undercity in Act Three.",
+  "A famous bhaalspawn who also featured in Baldur's Gate I and II."
+ ],
+ "Sazza": [
+  "Small, sharp, and very keen to get out of her cell.",
+  "A goblin who serves the Absolute and asks for help.",
+  "She is held in a makeshift prison in the Emerald Grove.",
+  "A goblin follower you may aid or abandon in the Emerald Grove."
+ ],
+ "Sceleritas Fel": [
+  "A whisper from the Hells that knows what you did last night.",
+  "A fiend that is bound to the past of one particular hero.",
+  "He visits you at camp and ties into the Dark Urge's story.",
+  "The fiend tied to the Dark Urge's origin."
+ ],
+ "Scratch": [
+  "He can't speak, but he understands loyalty better than anyone.",
+  "A four-legged traveler who adopts those who help him.",
+  "You find him in the forest in Act One and he may follow you.",
+  "A friendly canine from the forest who can join your camp."
+ ],
+ "Olak": [
+  "He wants a password, and his boredom is the real obstacle.",
+  "A goblin sentry at a checkpoint.",
+  "He stands at the checkpoint before the Goblin Camp in Act One.",
+  "A goblin fighter guarding the Goblin Camp checkpoint."
+ ],
+ "Elenna Thrinn": [
+  "Her feet are cold and she wants them wrapped again.",
+  "A duergar of a rival clan who is missing footwear.",
+  "She is a member of Clan Flameshade in Grymforge who sent men after her stolen boots.",
+  "A duergar in Grymforge who sent her clan to recover her boots."
+ ],
+ "Shadow-Cursed Shambling Mound": [
+  "A heap of vine and rot that rises in lands the sun has forsaken.",
+  "A plant monster mutated by dark magic.",
+  "It lurks in the cursed lands around Reithwin in Act Two and fights you as a boss.",
+  "A towering mound of rotting plant matter that ambushes travellers in Act Two."
+ ],
+ "Shadowheart": [
+  "She guards an absent past and a goddess's secret behind quick wit and a sharp tongue.",
+  "A half-elf with a locked relic and a memory she cannot trust.",
+  "You meet her on the nautiloid, and she serves the goddess of loss.",
+  "A half-elven cleric of Shar and Origin companion."
+ ],
+ "Skickpit": [
+  "Chains on his wrists, hope in his heart, and a clan far away.",
+  "A deep gnome forced to work for cruel masters.",
+  "He is enslaved in Grymforge by the duergar.",
+  "An enslaved Ironhand deep gnome in Grymforge."
+ ],
+ "Slick Inatra": [
+  "A sergeant of a shady band, whose loyalty is measured in coin.",
+  "A half-elven ranger commanding Zhentarim.",
+  "He is a sergeant in the Guildhall in Act Three.",
+  "A high half-elf Zhentarim sergeant."
+ ],
+ "Sorn Orlith": [
+  "He sells company, and his twin sells the other half of the story.",
+  "A drow of the Seldarine who works with his twin sister.",
+  "You find him at Sharess' Caress in Wyrm's Crossing in Act Three.",
+  "A drow courtesan wizard at Sharess' Caress alongside his twin."
+ ],
+ "Glut": [
+  "A ruler without a realm who wanders under the earth.",
+  "A displaced myconid who lost its colony to the duergar.",
+  "It sheltered in another myconid's colony and can join you as a follower.",
+  "A myconid ruler without a colony, who lost it to the duergar."
+ ],
+ "Spaw": [
+  "Lord of a sleepy mushroom realm, he speaks in spores.",
+  "A myconid who rules a colony beneath the surface.",
+  "His colony is in the Ebonlake Grotto in the Underdark.",
+  "The fungal ruler of the Myconid colony in Ebonlake Grotto."
+ ],
+ "Strange Ox": [
+  "It is not as it seems, and it has been watching you.",
+  "A beast that shows up at odd moments.",
+  "It first appears in the Emerald Grove in Act One.",
+  "A mysterious ox found in the Emerald Grove."
+ ],
+ "The Dark Urge (Origin)": [
+  "A hunger in the mind that answers to a voice you can't quite place.",
+  "A hero with no memory who is tempted by bloodshed.",
+  "They begin on the nautiloid and may be tied to a god of murder.",
+  "The customisable hero who carries the blood of the Lord of Murder."
+ ],
+ "The Emperor": [
+  "He speaks in dreams and keeps a long game.",
+  "A mind flayer who is not what his kind is known to be.",
+  "He guides you through dreams and appears on the Astral Plane.",
+  "A mind flayer who talks to you in dreams and has an agenda of his own."
+ ],
+ "The Netherbrain": [
+  "Beneath a city, a mind of uncountable thoughts awaits.",
+  "A massive aberration that is the voice behind a cult.",
+  "It is the final boss of the game.",
+  "An enormous brain beneath the city, the Absolute itself."
+ ],
+ "Thisobald Thorm": [
+  "A tavern's pride is bottled sorrow, and its brewer is long dead.",
+  "An intelligent undead bartender of a cursed town.",
+  "He is the master brewer of The Waning Moon in Reithwin Town in Act Two.",
+  "The Wretched Distiller of Reithwin Town."
+ ],
+ "Thrumbo": [
+  "He is dead, and not at all bothered, and keeps house.",
+  "A zombie who lives in a house and does business.",
+  "He is found in a home in the Lower City in Act Three.",
+  "A zombie trader in Vonayn's Home."
+ ],
+ "Tska'an": [
+  "A queen's voice in a borrowed body.",
+  "A githyanki warlock who speaks for a higher power.",
+  "You find her near the end of Act Two, by the Road to Baldur's Gate.",
+  "A githyanki warlock who serves as the avatar of the Lich Queen."
+ ],
+ "Ulder Ravengard": [
+  "A commander seized by his enemies and a father by a son's path.",
+  "A military leader abducted by a cult.",
+  "He is the Supreme Marshall of the Flaming Fist, rescued in the Mind Flayer Colony.",
+  "Grand Duke Wyll's father."
+ ],
+ "Us": [
+  "A voice that says we, when it should say I, in a dead man's head.",
+  "A parasite that shares a skull.",
+  "You first meet it on the nautiloid, trapped in an elf's head.",
+  "An intellect devourer that may become your follower."
+ ],
+ "Valeria": [
+  "A small winged sleuth who sniffs out secrets for her patron.",
+  "A hollyphant who investigates for a god of vigilance.",
+  "She is an investigator at the Open Hand Temple in Act Three.",
+  "A hollyphant investigator serving the god Helm."
+ ],
+ "Humbletoes": [
+  "A tiny keeper of a very big gate for the faithful.",
+  "A gnome who guards a sacred sanctuary and sells wares.",
+  "He guards the Stormshore Tabernacle in the Lower City in Act Three.",
+  "A gnome cleric and merchant of the Stormshore Tabernacle."
+ ],
+ "Viconia DeVir": [
+  "An exile from the surface of drow, a legend in prayer.",
+  "A drow who leads a Sharran enclave.",
+  "She is the Mother Superior of the Cloister of Sombre Embrace in Act Three.",
+  "A drow cleric, Mother Superior of Shar."
+ ],
+ "Vlaakith": [
+  "A queen who never dies and eats the lives of her subjects.",
+  "An undying ruler with godhood in mind.",
+  "She hunts a particular githyanki and her people war with mind flayers.",
+  "The undying lich ruler of the githyanki."
+ ],
+ "Volo": [
+  "A storyteller with a fine hat and an even finer talent for getting kidnapped.",
+  "A man who loves to write about adventurers.",
+  "He is first at the Sacred Pool in Act One, interviewing a bear.",
+  "A human writer, Procurer of Associates, Stories, and Curios."
+ ],
+ "W'wargaz": [
+  "A questioner who wants an artefact and does not take no for an answer.",
+  "A githyanki leading a hunt for something stolen.",
+  "He is the inquisitor in Rosymorn Monastery in Act One.",
+  "The githyanki inquisitor serving the Lich Queen."
+ ],
+ "Gyordi": [
+  "A uniformed guard on a clean street, with a very small part in a very large story.",
+  "An elven fighter on watch.",
+  "He serves the City Watch in the Upper City in Act Three.",
+  "A City Watch elf in the Upper City."
+ ],
+ "Withers": [
+  "An old bonesetter who has seen everything and charges nothing.",
+  "A skeleton who can reverse death and rewrite your choices.",
+  "You find him in the Dank Crypt in Act One, and he offers resurrection.",
+  "The skeletal figure who resurrects and respecs you."
+ ],
+ "Wulbren Bongle": [
+  "He hates the machines of the surface and the folk who made them.",
+  "A deep gnome who leads a clan against a foundry.",
+  "He leads the Ironhand Gnomes and opposes the Steel Watch Foundry.",
+  "The leader of Clan Ironhand, a deep gnome."
+ ],
+ "Wyll": [
+  "A hero with a bargain in his past and a pact in his future.",
+  "A swordsman and duelist with a famed father and a dark patron.",
+  "He is found in the Emerald Grove, hunting a goblin camp, and has a famed father.",
+  "A human warlock with a fiend pact and a hero's reputation, and a companion."
+ ],
+ "Yenna": [
+  "A girl's life revolves around her cat and her mother.",
+  "A human child living at the edge of the city.",
+  "She lives in Rivington with her mother and her cat Grub.",
+  "A human child who can become a camp follower."
+ ],
+ "Yurgir": [
+  "A fiendish commander kept in place by a cunning devil's trap.",
+  "A lesser devil trapped in a dark labyrinth with his legion.",
+  "He and his Merregons are trapped in the Gauntlet of Shar by Raphael.",
+  "An Orthon trapped in the Gauntlet of Shar."
+ ],
+ "Z'rell": [
+  "Counsel in a dark tower, whispering advice into a lord's ear.",
+  "A half-orc who knows the secrets of an Absolutist.",
+  "He is a trusted advisor to Ketheric Thorm in Moonrise Towers.",
+  "A half-orc warlock and high-ranking Absolutist."
+ ],
+ "Zarys": [
+  "A strong-willed leader of a band in a hidden place.",
+  "A human who commands a Zhentarim group.",
+  "She leads the Zhentarim in a basement on the Risen Road.",
+  "A human ranger and Zhentarim leader."
+ ],
+ "Bennel": [
+  "A veteran with a sword and dark duty, standing watch over a balcony.",
+  "A seasoned human who fights for the Absolute.",
+  "He is on the first-floor balcony of Moonrise Towers in Act Two.",
+  "A human paladin of the Absolute and officer."
+ ],
+ "Zethino": [
+  "Roots and leaves, and a smile that doesn't quite open the circus's secrets.",
+  "A fey woman bound to the show.",
+  "She works at the Circus of the Last Days at Rivington in Act Three.",
+  "A dryad of the Circus of the Last Days."
+ ],
+ "Zevlor": [
+  "An exile who protects the weak but has a past below his boots.",
+  "A tiefling leader who guides refugees to a city.",
+  "He is in the Emerald Grove, and a former Hellrider.",
+  "A tiefling paladin and exile who leads the refugees."
+ ],
+ "Zhalk": [
+  "A devil's captain who thinks the ship is his.",
+  "A cambion who serves a ruler of Avernus.",
+  "He is an optional boss in the Prologue on the nautiloid.",
+  "The cambion commander in service of Zariel."
+ ],
+ "Zorru": [
+  "A scout who has seen things in the dark and tells no one.",
+  "A tiefling scout who recently met gith.",
+  "He is a tiefling refugee in the Emerald Grove.",
+  "A tiefling ranger who scouts for the refugees."
+ ]
+}

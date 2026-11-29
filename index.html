@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riddle Me, Tav</title>
+  <meta name="description" content="A daily Baldur's Gate 3 character guessing game with the full cast: companions, villains, merchants, bosses and oddballs from all three acts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231a1426' stroke='%23d4a84b' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23d4a84b' font-family='serif'%3E%3F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="sigil" aria-hidden="true">✦</span>
+      <div>
+        <h1>Riddle Me, Tav</h1>
+        <p class="tagline">Guess the Baldur's Gate 3 character, <span id="count-label">the whole cast</span></p>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <button class="icon-btn" id="btn-browse" title="Browse all characters" aria-label="Browse all characters">☰</button>
+      <button class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics">▥</button>
+      <button class="icon-btn" id="btn-help" title="How to play" aria-label="How to play">?</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mode-bar" aria-label="Game mode">
+      <div class="segmented" role="tablist" id="mode-tabs">
+        <button role="tab" data-mode="classic" aria-selected="true">Classic</button>
+        <button role="tab" data-mode="riddle" aria-selected="false">Riddle</button>
+      </div>
+      <div class="segmented small" role="tablist" id="play-tabs">
+        <button role="tab" data-play="daily" aria-selected="true">Daily</button>
+        <button role="tab" data-play="endless" aria-selected="false">Endless</button>
+      </div>
+      <div class="segmented small" role="tablist" id="pool-tabs" title="Which characters can be the answer">
+        <button role="tab" data-pool="iconic" aria-selected="true">Iconic</button>
+        <button role="tab" data-pool="notable" aria-selected="false">Notable</button>
+        <button role="tab" data-pool="everyone" aria-selected="false">Everyone</button>
+      </div>
+    </section>
+
+    <section class="panel" id="intro-panel">
+      <p id="intro-text"></p>
+      <div id="riddle-box" class="riddle-box" hidden></div>
+      <div id="hint-box" class="hint-box"></div>
+    </section>
+
+    <section class="guess-area" id="guess-area">
+      <div class="search">
+        <input id="guess-input" type="text" autocomplete="off" spellcheck="false"
+               placeholder="Type a character name…" aria-label="Character name"
+               role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+        <button id="guess-btn" class="primary">Guess</button>
+        <ul id="suggestions" role="listbox" hidden></ul>
+      </div>
+      <div class="sub-actions">
+        <span id="guess-counter"></span>
+        <button class="link-btn" id="give-up">Give up</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel result" hidden></section>
+
+    <section class="board-wrap" id="board-wrap">
+      <div class="board" id="board" role="table" aria-label="Your guesses"></div>
+    </section>
+
+    <section class="legend" id="legend">
+      <span><i class="sw correct"></i>Match</span>
+      <span><i class="sw partial"></i>Partial: some overlap, or a related race</span>
+      <span><i class="sw wrong"></i>No match</span>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Fan-made, unofficial and not affiliated with Larian Studios or Wizards of the Coast. Baldur's Gate 3 and its characters belong to their owners. Character data comes from <a href="https://bg3.wiki" target="_blank" rel="noopener">bg3.wiki</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+  </footer>
+
+  <dialog id="dlg-help" class="dlg">
+    <h2>How to play</h2>
+    <h3>Classic</h3>
+    <p>Guess a character. Each guess shows how its attributes compare to the hidden character:</p>
+    <ul>
+      <li><b class="t-correct">Green</b>: exact match.</li>
+      <li><b class="t-partial">Amber</b>: partial match. The acts overlap, or the race is in the same family (an Elf and a Drow, say).</li>
+      <li><b class="t-wrong">Grey</b>: no match.</li>
+    </ul>
+    <p>Faction, Region and Acts can hold several values. They show amber when some of them overlap. Race shows amber for related races, such as an Elf and a Drow, or two kinds of undead.</p>
+    <p>A riddle hint unlocks after 5 guesses, and a lore hint after 8.</p>
+    <h3>Riddle</h3>
+    <p>Read the clue and name the character. Each wrong guess reveals a clearer clue.</p>
+    <h3>Daily vs Endless</h3>
+    <p>Daily is the same character for everyone and changes at midnight UTC. Endless gives you a new random character every round.</p>
+    <h3>Answer pools</h3>
+    <p><b>Iconic</b> covers the companions, villains, bosses and big names. <b>Notable</b> adds hundreds of quest givers, traders and memorable NPCs. <b>Everyone</b> includes every named character on bg3.wiki. You can always guess any character, whatever the pool.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+
+  <dialog id="dlg-stats" class="dlg">
+    <h2>Statistics</h2>
+    <div id="stats-body"></div>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <dialog id="dlg-browse" class="dlg wide">
+    <h2>All characters <span id="browse-count" class="muted"></span></h2>
+    <div class="browse-controls">
+      <input id="browse-filter" type="search" placeholder="Filter by name, race, class, faction, region…" aria-label="Filter characters">
+      <select id="browse-tier" aria-label="Pool">
+        <option value="all">All pools</option>
+        <option value="1">Iconic</option>
+        <option value="2">Notable only</option>
+        <option value="3">Deep cuts</option>
+      </select>
+    </div>
+    <div id="browse-list" class="browse-list"></div>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
