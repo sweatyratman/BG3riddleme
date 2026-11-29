@@ -53,6 +53,7 @@
       <div class="segmented" role="tablist" id="mode-tabs">
         <button role="tab" data-mode="classic" aria-selected="true">Classic</button>
         <button role="tab" data-mode="riddle" aria-selected="false">Riddle</button>
+        <button role="tab" data-mode="quote" aria-selected="false">Quote</button>
         <button role="tab" data-mode="portrait" aria-selected="false">Portrait</button>
       </div>
       <div class="segmented small" role="tablist" id="play-tabs">
@@ -69,6 +70,7 @@
     <section class="panel" id="intro-panel">
       <p id="intro-text"></p>
       <div id="riddle-box" class="riddle-box" hidden></div>
+      <div id="quote-box" class="riddle-box quote-box" hidden></div>
       <figure id="portrait-box" class="portrait-box" hidden>
         <div class="portrait-frame"><img id="portrait-img" alt="Mystery character portrait" decoding="async"></div>
         <figcaption id="portrait-cap"></figcaption>
@@ -120,7 +122,9 @@
     <p>A riddle hint unlocks after 5 guesses, and a lore hint after 8.</p>
     <h3>Riddle</h3>
     <p>Read the clue and name the character. Each wrong guess reveals a clearer clue.</p>
-    <h3>Portrait</h3>
+    <h3>Quote</h3>
+    <p>Name who said a line of in-game dialogue. The first line is the least telling one we could find: lines with their name, catchphrases or tell-tale names are left out. Each wrong guess reveals another line, then hints about who and where they are.</p>
+        <h3>Portrait</h3>
     <p>Name the character from a tight crop of their portrait. It starts in black and white, and every wrong guess zooms out a little.</p>
     <h3>Daily vs Endless</h3>
     <p>Daily is the same character for everyone and changes at midnight UTC. Endless gives you a new random character every round.</p>

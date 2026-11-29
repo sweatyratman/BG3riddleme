@@ -161,6 +161,29 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 8px 16px 24px; f
 .hint { --cut: 8px; font-size: 14px; color: var(--muted); padding: 7px 12px; background: linear-gradient(135deg, #5a4560, #2f2236); }
 .hint b { color: var(--gold-hi); font-weight: 500; }
 
+/* ---------- quote mode ---------- */
+.quote-card {
+  margin: 0; padding: 16px 22px 16px 54px; position: relative; text-align: left;
+  font-size: 18px; font-style: italic; line-height: 1.45; color: var(--ink);
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, .05) 0 36%, transparent 36.2%),
+    linear-gradient(162deg, #3a1b28, #1e0f1a);
+  box-shadow: inset 0 0 0 1.5px rgba(200, 56, 74, .55);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  animation: rise .4s ease;
+}
+.quote-card::before {
+  content: '\201C'; position: absolute; left: 14px; top: 2px;
+  font-family: 'Cinzel Decorative', Georgia, serif; font-style: normal; font-size: 52px; line-height: 1; color: var(--crimson-hi);
+}
+.quote-card p { margin: 0; }
+.quote-card.first { font-size: 20px; box-shadow: inset 0 0 0 1.5px var(--gold); }
+@media (max-width: 640px) {
+  .quote-card { font-size: 16px; padding: 14px 16px 14px 44px; }
+  .quote-card.first { font-size: 17px; }
+  .quote-card::before { font-size: 42px; left: 10px; }
+}
+
 /* ---------- portrait mode ---------- */
 .portrait-box { margin: 16px 0 2px; }
 .portrait-frame {

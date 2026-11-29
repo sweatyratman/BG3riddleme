@@ -8,7 +8,7 @@ Usage:
 
 Hand-written riddles and fixes in data/overrides.json are merged on top.
 """
-import json, re, sys, os, io, hashlib, collections, urllib.request, urllib.parse
+import json, re, sys, os, io, math, hashlib, collections, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -330,6 +330,118 @@ def auto_riddle(c):
     return [c1, c2, c3, c4]
 
 
+# ---------------------------------------------------------------- quotes
+STOP = set('''the and that this with have from your what they them their there were will would could should about
+been into just like than then when where which while also only some more most much many such very well here
+know think want need come came going gone make made take took give gave look tell told said says thing things
+time back over down even still never ever after before again other another every because those these being
+dont cant wont youre theyre thats whats aint isnt arent didnt doesnt havent ill ive youll youve were weve
+yourself myself ourselves himself herself itself through might must shall upon whom whose once ours yours'''.split())
+COMMON_PROPER = {'i', 'gods', 'god', 'baldur', "baldur's", 'gate', 'absolute', 'faerun', 'faerûn', 'hells', 'hell',
+                 'oh', 'ah', 'ha', 'hm', 'hmm', 'mm', 'yes', 'no', 'well', 'now', 'what', 'who', 'why', 'how', 'and',
+                 'but', 'if', 'you', 'we', 'my', 'it', 'the', 'a', 'that', 'this', 'there', 'they', 'he', 'she', 'his',
+                 'her', 'let', 'come', 'please', 'good', 'right', 'ok', 'okay', 'oi', 'hey', 'all', 'just', 'sir',
+                 'lady', 'lord', 'master', 'friend', 'not', 'so', 'is', 'do', 'don\'t', 'go', 'one', 'in', 'on'}
+
+
+def tokens(text):
+    return [w.strip("'").lower() for w in re.findall(r"[A-Za-zÀ-ÿ']+", text) if len(w.strip("'")) >= 3]
+
+
+def proper_nouns(text):
+    out = []
+    for sent in re.split(r'(?<=[.!?…])\s+|\s+-\s+|\s*/\s*', text):
+        words = re.findall(r"[A-Za-zÀ-ÿ'’-]+", sent)
+        for i, w in enumerate(words):
+            w = w.strip("'’-")
+            if i > 0 and w[:1].isupper() and w.lower() not in COMMON_PROPER and len(w) >= 3:
+                out.append(re.sub(r"['’]s$", '', w).lower())
+    return out
+
+
+def extract_quotes(pages, chars):
+    """Collect dialogue lines per character id from {{Dline|speaker|text}} and {{DiQ|text|speaker}}."""
+    lookup = {}
+    for c in chars:
+        for n in [c['name'], c['id'], *c['aliases']]:
+            lookup.setdefault(n.lower(), set()).add(c['id'])
+    out = collections.defaultdict(list)
+    for page, text in pages.items():
+        for m in re.finditer(r'\{\{(Dline|DiQ)\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}', text):
+            parts = [x for x in m.group(2).split('|') if not re.match(r'^\s*[\w ]+\s*=', x)]  # drop named params
+            if m.group(1) == 'Dline':
+                if len(parts) < 2: continue
+                spk, txt = parts[0], parts[1]
+            else:
+                if len(parts) < 2: continue
+                txt, spk = parts[0], parts[1]
+            spk = clean(spk)
+            ids = lookup.get(spk.lower())
+            if not ids: continue
+            cid = page if page in ids else sorted(ids)[0]
+            line = clean(txt).replace('’', "'").strip(' "“”')
+            line = re.sub(r'^\[[^\]]*\]\s*', '', line)  # stage directions like [laughs]
+            if line and line not in out[cid]:
+                out[cid].append(line)
+    return out
+
+
+def score_quotes(all_quotes, chars, pages_plain):
+    """Return {id: [quotes hardest-first]} with obvious lines removed."""
+    by_id = {c['id']: c for c in chars}
+    # How many of each speaker's lines use a word (signature words like "darling").
+    word_by_spk = collections.defaultdict(collections.Counter)
+    word_total = collections.Counter()
+    for cid, qs in all_quotes.items():
+        for q in qs:
+            for t in set(tokens(q)) - STOP:
+                word_by_spk[t][cid] += 1
+                word_total[t] += 1
+    # Page document frequency for names, to tell "Cazador" (telling) from "Gortash" (everyone mentions him).
+    n_pages = len(pages_plain)
+    df = collections.Counter()
+    for txt in pages_plain.values():
+        df.update(set(re.findall(r"[a-zà-ÿ]{3,}", txt.lower())))
+
+    result = {}
+    for cid, qs in all_quotes.items():
+        c = by_id.get(cid)
+        if not c: continue
+        page = pages_plain.get(cid, '').lower()
+        name_bits = {w.lower() for n in [c['name'], c['id'], *c['aliases'], c.get('title', '')]
+                     for w in re.findall(r"[A-Za-zÀ-ÿ']+", n) if len(w) >= 3 and w.lower() not in HONORIFICS}
+        name_bits |= {re.sub(r"'s$", '', w) for w in name_bits}
+        # For leaks, title words count too ("Harpers, attack!" gives away Harper Branthos).
+        name_leak = name_bits | {w.lower() for n in [c['name'], c['id']] for w in re.findall(r"[A-Za-zÀ-ÿ']+", n)
+                                 if len(w) >= 4 and w.lower() not in ('lady', 'lord', 'master', 'the')}
+        scored = []
+        for q in qs:
+            words = len(q.split())
+            if words < 5 or words > 42: continue
+            if q.count('...') + q.count('…') >= 2 and words < 16: continue  # Speak with Dead fragments
+            if re.search(r'[\[\]{}|<>=]|https?:', q): continue
+            if q.isupper(): continue
+            toks = set(tokens(q))
+            if any(t in name_leak or t.rstrip('s') in name_leak for t in toks): continue
+            obvious = 0.0
+            for t in toks - STOP:
+                n_same = word_by_spk[t][cid] - 1          # other lines by this speaker using the word
+                n_all = word_total[t] - 1
+                if n_same > 0:
+                    obvious = max(obvious, n_same / (n_all + 2) * min(1.0, n_same / 2))
+            for t in set(proper_nouns(q)):
+                mentions = page.count(t)
+                idf = math.log(n_pages / (1 + df[t])) / math.log(n_pages) if df[t] else 1.0
+                obvious = max(obvious, min(1.0, mentions / 4) * max(0.0, idf) * 1.4)
+            scored.append((round(obvious, 3), words, q))
+        keep = [x for x in scored if x[0] < 0.55]
+        # Hardest first; among equals, prefer mid-length lines for the opener.
+        keep.sort(key=lambda x: (x[0], abs(x[1] - 14)))
+        if keep:
+            result[cid] = [x[2] for x in keep[:4]]
+    return result
+
+
 def build():
     cats = json.load(open(os.path.join(CACHE, 'cats.json')))
     pages = json.load(open(os.path.join(CACHE, 'pages.json')))
@@ -431,6 +543,15 @@ def build():
         hand = riddles.get(c['id'])
         c['riddle'] = hand if hand and len(hand) == 4 else auto_riddle(c)
         c['handwritten'] = bool(hand and len(hand) == 4)
+    pages_plain = {}
+    for title, (_ib, _pc, text) in raw.items():
+        body = re.sub(r'\{\{Dialogue start.*?\{\{Dialogue end\}\}', ' ', text, flags=re.S)
+        body = re.sub(r'\{\{(Dline|DiQ)\|[^\n]*', ' ', body)
+        pages_plain[title] = clean(body)
+    quotes = score_quotes(extract_quotes(pages, chars), chars, pages_plain)
+    for c in chars:
+        c['quotes'] = quotes.get(c['id'], [])
+
     if '--portraits' in sys.argv:
         fetch_portraits({c['id']: c['_portrait'] for c in chars if c['_portrait']})
     for c in chars:

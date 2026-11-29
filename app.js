@@ -86,7 +86,8 @@
   const puzzleNo = () => today() - LAUNCH_DAY + 1;
 
   const IMG_COUNT = CHARS.reduce((m, c) => (c.img && m.set(c.img, (m.get(c.img) || 0) + 1), m), new Map());
-  const poolChars = () => CHARS.filter(c => POOLS[pool].test(c) && (mode !== 'portrait' || (c.img && IMG_COUNT.get(c.img) === 1)));
+  const poolChars = () => CHARS.filter(c => POOLS[pool].test(c) && (mode !== 'portrait' || (c.img && IMG_COUNT.get(c.img) === 1)) &&
+    (mode !== 'quote' || (c.quotes && c.quotes.length)));
 
   function dailyTarget(mode) {
     // A fixed shuffled order per mode and pool, so days don't repeat until the pool is exhausted.
@@ -130,7 +131,7 @@
   }
 
   // ---------- state ----------
-  const MODES = ['classic', 'riddle', 'portrait'];
+  const MODES = ['classic', 'riddle', 'quote', 'portrait'];
   let mode = MODES.includes(store.prefs.mode) ? store.prefs.mode : 'classic';
   let play = store.prefs.play === 'endless' ? 'endless' : 'daily';
   let pool = POOLS[store.prefs.pool] ? store.prefs.pool : 'iconic';
@@ -191,6 +192,7 @@
     $('#intro-text').textContent = mode === 'classic'
       ? `${label}: guess ${play === 'daily' ? "today's" : 'the hidden'} character from ${n} possible answers. All ${CHARS.length} characters can be guessed.`
       : mode === 'riddle' ? `${label}: who does this riddle describe? (${n} possible answers)`
+      : mode === 'quote' ? `${label}: who said it? Each wrong guess reveals another line. (${n} possible answers)`
       : `${label}: whose portrait is this? Each wrong guess zooms out. (${n} possible answers)`;
 
     // Portrait
@@ -208,6 +210,24 @@
       img.classList.toggle('mono', !g.done && g.guesses.length < 3);
       $('#portrait-cap').textContent = g.done ? target.name
         : g.guesses.length < 3 ? `Colour returns in ${3 - g.guesses.length} guess${3 - g.guesses.length === 1 ? '' : 'es'}` : `Zoom ${z.toFixed(1)}×`;
+    }
+
+    // Quote lines: the least telling line first, then more lines, then two hints.
+    const qb = $('#quote-box');
+    qb.hidden = mode !== 'quote';
+    qb.replaceChildren();
+    if (mode === 'quote') {
+      const steps = quoteSteps(target);
+      const shown = g.done ? steps.length : Math.min(steps.length, g.guesses.length + 1);
+      steps.forEach((st, i) => {
+        if (i >= shown) {
+          qb.append(el('div', { class: 'riddle-line locked', text: `${st.kind === 'quote' ? 'Another line' : 'A hint'}: revealed after ${i} wrong guess${i === 1 ? '' : 'es'}` }));
+        } else if (st.kind === 'quote') {
+          qb.append(el('blockquote', { class: 'quote-card' + (i === 0 ? ' first' : '') }, el('p', { text: st.text })));
+        } else {
+          qb.append(el('div', { class: 'hint' }, st.label + ': ', el('b', { text: st.text })));
+        }
+      });
     }
 
     // Riddle clues
@@ -236,7 +256,7 @@
       hb.append(n >= 8 || g.done
         ? el('div', { class: 'hint' }, 'Lore: ', el('b', { text: target.clue || r[3] || '' }))
         : el('div', { class: 'hint', text: `Lore hint in ${8 - n} guess${8 - n === 1 ? '' : 'es'}` }));
-    } else if (g.guesses.length >= 4) {
+    } else if (mode !== 'quote' && g.guesses.length >= 4) {
       hb.append(el('div', { class: 'hint' }, 'Extra hint: ', el('b', { text: `${target.gender} ${target.race}${target.class === 'None' ? '' : ' ' + target.class}, ${fmt('acts', target)}` })));
       if (g.guesses.length >= 6 && target.clue) hb.append(el('div', { class: 'hint' }, 'Lore: ', el('b', { text: target.clue })));
     }
@@ -442,6 +462,14 @@
   $('#give-up').addEventListener('click', giveUp);
 
   // ---------- share / toast ----------
+  function quoteSteps(c) {
+    const steps = (c.quotes || []).slice(0, 3).map(text => ({ kind: 'quote', text }));
+    const cls = c.class === 'None' ? '' : ' ' + c.class.toLowerCase();
+    steps.push({ kind: 'hint', label: 'Who', text: `A ${c.gender === 'Other' ? '' : c.gender.toLowerCase() + ' '}${c.race.toLowerCase()}${cls}` });
+    steps.push({ kind: 'hint', label: 'Where', text: `${fmt('regions', c)}, ${fmt('acts', c)}` });
+    return steps;
+  }
+
   function share(g, target) {
     const head = play === 'daily' ? `Riddle Me, Tav #${puzzleNo()} (${mode}, ${POOLS[pool].label})` : `Riddle Me, Tav: endless ${mode} (${POOLS[pool].label})`;
     let body;
@@ -450,6 +478,9 @@
       body = g.guesses.map(n => COLUMNS.map(col => sym[compare(col.key, BY_NAME.get(n), target)]).join('')).join('\n');
     } else if (mode === 'portrait') {
       body = g.won ? '🖼️' + g.guesses.map(n => n === g.target ? '🟩' : '⬛').join('') : '💀 Stumped';
+    } else if (mode === 'quote') {
+      const steps = quoteSteps(target), at = Math.min(g.guesses.length, steps.length);
+      body = g.won ? `💬 ${at <= steps.filter(x => x.kind === 'quote').length ? `Named on line ${at}` : 'Named after the hints'}` + ' ' + g.guesses.map(n => n === g.target ? '🟩' : '⬛').join('') : '💀 Stumped';
     } else {
       const clue = Math.min(g.guesses.length, (target.riddle || []).length);
       body = g.won ? `🧩 Solved on clue ${clue}/${(target.riddle || []).length}` : '💀 Stumped';
@@ -477,7 +508,7 @@
   function openStats() {
     const body = $('#stats-body');
     body.replaceChildren();
-    for (const [k, label] of [['classic:daily', 'Classic · Daily'], ['riddle:daily', 'Riddle · Daily'], ['portrait:daily', 'Portrait · Daily'], ['classic:endless', 'Classic · Endless'], ['riddle:endless', 'Riddle · Endless'], ['portrait:endless', 'Portrait · Endless']]) {
+    for (const [k, label] of [['classic:daily', 'Classic · Daily'], ['riddle:daily', 'Riddle · Daily'], ['quote:daily', 'Quote · Daily'], ['portrait:daily', 'Portrait · Daily'], ['classic:endless', 'Classic · Endless'], ['riddle:endless', 'Riddle · Endless'], ['quote:endless', 'Quote · Endless'], ['portrait:endless', 'Portrait · Endless']]) {
       const s = store.stats[k] || { played: 0, won: 0, streak: 0, best: 0, dist: {} };
       const sec = el('div', { class: 'stats-mode' }, el('h3', { text: label }));
       const grid = el('div', { class: 'stats-grid' });
