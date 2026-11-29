@@ -273,11 +273,10 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 8px 16px 24px; f
 .countdown { color: var(--muted); font-size: 13px; margin-top: 12px; font-family: Cinzel, serif; letter-spacing: .05em; }
 
 /* ---------- guess board: cut gems ---------- */
-.board-wrap { overflow-x: auto; padding-bottom: 8px; scrollbar-color: var(--gold-lo) transparent; }
-.board {
-  display: grid; grid-template-columns: minmax(130px, 1.35fr) repeat(8, minmax(88px, 1fr));
-  gap: 7px; min-width: 900px;
-}
+.board-wrap { padding-bottom: 8px; }
+.board { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(8, minmax(0, 1fr)); gap: 7px; }
+.board .row { display: contents; }
+.cell .lbl { display: none; }
 .board .h {
   font-family: Cinzel, serif; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
   color: var(--gold); text-align: center; padding: 4px 2px 8px; position: relative;
@@ -293,7 +292,7 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 8px 16px 24px; f
   text-shadow: 0 1px 2px rgba(0, 0, 0, .85), 0 0 6px rgba(0, 0, 0, .5);
   background: conic-gradient(from 45deg at 50% 50%, var(--g1) 0 25%, var(--g2) 0 50%, var(--g3) 0 75%, var(--g4) 0);
   clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word; hyphens: auto;
   animation: flip .5s ease both;
 }
 .cell.correct { --g1: #5fd08a; --g2: #3fae68; --g3: #1f6b3b; --g4: #2f8a52; }
@@ -402,8 +401,26 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 8px 16px 24px; f
   .panel, .result { padding: 16px 16px; }
   .primary { padding: 12px 22px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .board { min-width: 800px; grid-template-columns: minmax(112px, 1.3fr) repeat(8, minmax(80px, 1fr)); }
-  .cell { font-size: 12.5px; min-height: 62px; }
+}
+
+/* Narrow screens: every guess becomes a card with labelled tiles, so all eight categories fit without sideways scrolling. */
+@media (max-width: 860px) {
+  .board { display: flex; flex-direction: column; gap: 12px; }
+  .board .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .board .row.head { display: none; }
+  .board .cell.name {
+    grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; gap: 10px;
+    min-height: 0; padding: 6px 14px; font-size: 15px;
+  }
+  .cell { min-height: 58px; padding: 6px 4px 7px; font-size: 12.5px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .cell .lbl {
+    display: block; font-family: Cinzel, serif; font-size: 9px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: rgba(255, 244, 220, .78);
+  }
+}
+@media (max-width: 360px) {
+  .cell { font-size: 11.5px; }
+  .cell .lbl { font-size: 8px; }
 }
 @media (max-width: 400px) {
   .top-actions { gap: 2px; }

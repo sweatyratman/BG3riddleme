@@ -267,19 +267,23 @@
     board.className = 'board';
     board.style.cssText = '';
     if (!g.guesses.length) return;
-    board.append(el('div', { class: 'h', text: 'Character' }));
-    COLUMNS.forEach(c => board.append(el('div', { class: 'h', text: c.label })));
+    // Each guess is a .row: a flat grid row on wide screens, a card with labelled tiles on narrow ones.
+    const head = el('div', { class: 'row head', 'aria-hidden': 'true' }, el('div', { class: 'h', text: 'Character' }));
+    COLUMNS.forEach(c => head.append(el('div', { class: 'h', text: c.label })));
+    board.append(head);
     [...g.guesses].reverse().forEach((name, rowIdx) => {
       const c = BY_NAME.get(name);
       if (!c) return;
-      board.append(el('div', { class: 'cell name' }, avatar(c), el('span', { text: c.name })));
+      const row = el('div', { class: 'row' }, el('div', { class: 'cell name' }, avatar(c), el('span', { text: c.name })));
       COLUMNS.forEach((col, i) => {
         const res = compare(col.key, c, target);
-        const cell = el('div', { class: `cell ${res}`, title: `${col.label}: ${fmt(col.key, c)}` }, fmt(col.key, c));
+        const cell = el('div', { class: `cell ${res}`, title: `${col.label}: ${fmt(col.key, c)}` },
+          el('span', { class: 'lbl', text: col.label }), el('span', { class: 'val', text: fmt(col.key, c) }));
         cell.style.animationDelay = rowIdx === 0 && animateFirst ? `${i * 90}ms` : '0ms';
         if (rowIdx !== 0 || !animateFirst) cell.style.animation = 'none';
-        board.append(cell);
+        row.append(cell);
       });
+      board.append(row);
     });
   }
 
