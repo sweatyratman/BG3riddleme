@@ -17,6 +17,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html, body { margin: 0; }
 
@@ -146,7 +147,7 @@ main {
 }
 #suggestions li {
   padding: 8px 10px; border-radius: 8px; cursor: pointer;
-  display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  display: flex; justify-content: space-between; gap: 10px; align-items: center;
 }
 #suggestions li[aria-selected="true"], #suggestions li:hover { background: var(--panel-2); }
 #suggestions .meta { color: var(--muted); font-size: 12px; text-align: right; }
@@ -257,6 +258,28 @@ main {
   transition: opacity .2s, transform .2s; z-index: 50; max-width: calc(100vw - 32px);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none;
+  border: 2px solid var(--gold); background: var(--bg-2); display: inline-grid; place-items: center; }
+.av.sm { width: 28px; height: 28px; border-width: 1px; }
+.av.lg { width: 112px; height: 112px; border-width: 3px; margin: 4px auto 8px; display: block;
+  box-shadow: 0 0 24px rgba(212, 168, 75, .35); }
+.av-blank { font-family: Cinzel, Georgia, serif; font-size: 13px; color: var(--gold-2); font-weight: 700; }
+.av.sm.av-blank { font-size: 10px; }
+.av.lg.av-blank { display: grid; font-size: 36px; }
+.cell.name { display: flex; flex-direction: column; gap: 4px; }
+.sname { display: inline-flex; align-items: center; gap: 8px; }
+.bchar { display: flex; gap: 10px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px;
+  font-weight: 600; font-size: 13px; background: var(--wrong); border: 1px solid rgba(255,255,255,.06); animation: fadeIn .3s ease; }
+.chip.correct { background: var(--correct); }
+.portrait-box { margin: 14px 0 0; }
+.portrait-frame { width: min(240px, 70vw); aspect-ratio: 1; margin: 0 auto; border-radius: 16px; overflow: hidden;
+  border: 3px solid var(--gold); box-shadow: 0 0 30px rgba(212, 168, 75, .3); background: var(--bg-2); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, filter .6s ease; }
+.portrait-frame img.mono { filter: grayscale(1) contrast(1.1); }
+.portrait-box figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
 
 @keyframes flip { from { transform: rotateX(90deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

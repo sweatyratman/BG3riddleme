@@ -6,6 +6,7 @@ A daily Baldur's Gate 3 character guessing game: Wordle-style, with the **whole 
 
 - **Classic**: guess a character and compare attributes. The columns are Gender, Race, Creature type, Class, Role, Faction, Region and Acts. Green means a match. Amber means partial: overlapping factions, regions or acts, or a related race.
 - **Riddle**: name the character from a clue. Each wrong guess reveals a clearer one.
+- **Portrait**: name the character from a zoomed-in crop of their portrait. It starts in black and white and widens with every wrong guess.
 - **Daily** (same answer for everyone, resets at midnight UTC) or **Endless**.
 - **Answer pools**:
   - **Iconic** (170): companions, villains, bosses and big names.
@@ -32,10 +33,11 @@ It deploys as-is to GitHub Pages, Vercel, Netlify and similar hosts.
 ```sh
 python3 scripts/build_data.py --fetch   # re-download from bg3.wiki, then rebuild
 python3 scripts/build_data.py           # rebuild from the local .cache/
+python3 scripts/build_data.py --portraits  # also download missing portraits into img/p/
 python3 scripts/check_riddles.py        # flag riddles that leak a name
 ```
 
 - The script parses every character page's infobox and categories. Corrections live in the override tables at the top of the script and in an optional `data/overrides.json` (keyed by wiki page title).
 - Hand-written riddles for the Iconic pool are in `data/riddles/*.json`. Every other character gets clues generated from its wiki data.
 
-Character data comes from [bg3.wiki](https://bg3.wiki) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is an unofficial fan project, not affiliated with Larian Studios or Wizards of the Coast.
+Character data and portraits come from [bg3.wiki](https://bg3.wiki) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This is an unofficial fan project, not affiliated with Larian Studios or Wizards of the Coast.

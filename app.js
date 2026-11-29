@@ -60,6 +60,11 @@
     for (const kid of kids) if (kid != null) n.append(kid);
     return n;
   };
+  function avatar(c, cls = '') {
+    if (c && c.img) return el('img', { class: 'av ' + cls, src: c.img, alt: '', loading: 'lazy', decoding: 'async' });
+    const initials = c ? c.name.replace(/^(The|Lord|Lady|Fist|Harper) /, '').split(/\s+/).slice(0, 2).map(w => w[0]).join('') : '?';
+    return el('span', { class: 'av av-blank ' + cls, 'aria-hidden': 'true', text: initials });
+  }
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 
   function hashStr(s) {
@@ -78,7 +83,8 @@
   const today = () => Math.floor(Date.now() / 86400000);
   const puzzleNo = () => today() - LAUNCH_DAY + 1;
 
-  const poolChars = () => CHARS.filter(POOLS[pool].test);
+  const IMG_COUNT = CHARS.reduce((m, c) => (c.img && m.set(c.img, (m.get(c.img) || 0) + 1), m), new Map());
+  const poolChars = () => CHARS.filter(c => POOLS[pool].test(c) && (mode !== 'portrait' || (c.img && IMG_COUNT.get(c.img) === 1)));
 
   function dailyTarget(mode) {
     // A fixed shuffled order per mode and pool, so days don't repeat until the pool is exhausted.
@@ -122,7 +128,8 @@
   }
 
   // ---------- state ----------
-  let mode = store.prefs.mode === 'riddle' ? 'riddle' : 'classic';
+  const MODES = ['classic', 'riddle', 'portrait'];
+  let mode = MODES.includes(store.prefs.mode) ? store.prefs.mode : 'classic';
   let play = store.prefs.play === 'endless' ? 'endless' : 'daily';
   let pool = POOLS[store.prefs.pool] ? store.prefs.pool : 'iconic';
 
@@ -181,7 +188,25 @@
     const n = poolChars().length;
     $('#intro-text').textContent = mode === 'classic'
       ? `${label}: guess ${play === 'daily' ? "today's" : 'the hidden'} character from ${n} possible answers. All ${CHARS.length} characters can be guessed.`
-      : `${label}: who does this riddle describe? (${n} possible answers)`;
+      : mode === 'riddle' ? `${label}: who does this riddle describe? (${n} possible answers)`
+      : `${label}: whose portrait is this? Each wrong guess zooms out. (${n} possible answers)`;
+
+    // Portrait
+    const pb = $('#portrait-box');
+    pb.hidden = mode !== 'portrait';
+    if (mode === 'portrait') {
+      const zooms = [4.2, 3.2, 2.5, 1.9, 1.45, 1.15, 1];
+      const z = g.done ? 1 : zooms[Math.min(g.guesses.length, zooms.length - 1)];
+      const rand = mulberry32(hashStr(target.id + ':focus'));
+      const fx = 25 + rand() * 50, fy = 15 + rand() * 45;  // keep the focus on the upper, face-ish area
+      const img = $('#portrait-img');
+      if (img.getAttribute('src') !== target.img) img.src = target.img;
+      img.style.transformOrigin = `${fx}% ${fy}%`;
+      img.style.transform = `scale(${z})`;
+      img.classList.toggle('mono', !g.done && g.guesses.length < 3);
+      $('#portrait-cap').textContent = g.done ? target.name
+        : g.guesses.length < 3 ? `Colour returns in ${3 - g.guesses.length} guess${3 - g.guesses.length === 1 ? '' : 'es'}` : `Zoom ${z.toFixed(1)}×`;
+    }
 
     // Riddle clues
     const rb = $('#riddle-box');
@@ -228,12 +253,12 @@
 
   function renderBoard(g, target, animateFirst = false) {
     board.replaceChildren();
-    if (mode === 'riddle') {
+    if (mode !== 'classic') {
       board.className = 'chips';
-      board.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-width:0';
+      board.style.cssText = '';
       [...g.guesses].reverse().forEach(name => {
         const ok = name === g.target;
-        board.append(el('span', { class: 'cell ' + (ok ? 'correct' : 'wrong'), style: 'min-height:0;padding:8px 12px', text: (ok ? '✓ ' : '✗ ') + name }));
+        board.append(el('span', { class: 'chip ' + (ok ? 'correct' : 'wrong') }, avatar(BY_NAME.get(name), 'sm'), (ok ? '✓ ' : '✗ ') + name));
       });
       return;
     }
@@ -245,7 +270,7 @@
     [...g.guesses].reverse().forEach((name, rowIdx) => {
       const c = BY_NAME.get(name);
       if (!c) return;
-      board.append(el('div', { class: 'cell name', text: c.name }));
+      board.append(el('div', { class: 'cell name' }, avatar(c), el('span', { text: c.name })));
       COLUMNS.forEach((col, i) => {
         const res = compare(col.key, c, target);
         const cell = el('div', { class: `cell ${res}`, title: `${col.label}: ${fmt(col.key, c)}` }, fmt(col.key, c));
@@ -262,6 +287,7 @@
     box.hidden = false;
     box.replaceChildren(
       el('h2', { text: g.won ? 'Well rolled!' : 'Critical fail' }),
+      avatar(target, 'lg'),
       el('div', { class: 'who', text: target.name }),
       el('div', { class: 'facts', text: [target.title, target.race, target.class !== 'None' && target.class, fmt('factions', target) !== 'None' && fmt('factions', target), fmt('acts', target)].filter(Boolean).join(' · ') }),
       el('a', { class: 'wiki', href: 'https://bg3.wiki/wiki/' + encodeURIComponent(target.id.replace(/ /g, '_')), target: '_blank', rel: 'noopener', text: 'Read about them on bg3.wiki ↗' }),
@@ -345,7 +371,8 @@
       }
       if (best < Infinity) scored.push({ c, best, hit });
     }
-    scored.sort((a, b) => a.best - b.best || a.c.tier - b.c.tier || a.c.name.localeCompare(b.c.name));
+    const star = c => (c.role === 'Origin' || c.role === 'Companion') ? 0 : 1;
+    scored.sort((a, b) => a.best - b.best || a.c.tier - b.c.tier || star(a.c) - star(b.c) || a.c.name.localeCompare(b.c.name));
     return scored.slice(0, 12);
   }
 
@@ -364,7 +391,7 @@
     if (!matches.length) { closeSuggestions(); return; }
     activeIdx = 0;
     matches.forEach((m, i) => {
-      const label = el('span', {}, highlight(m.c.name, input.value));
+      const label = el('span', { class: 'sname' }, avatar(m.c, 'sm'), el('span', {}, highlight(m.c.name, input.value)));
       if (m.hit !== m.c.name) label.append(el('span', { class: 'meta', text: ` (${m.hit})` }));
       const li = el('li', { role: 'option', id: 'opt-' + i, 'aria-selected': String(i === 0) },
         label, el('span', { class: 'meta', text: `${m.c.race} · ${m.c.class === 'None' ? m.c.role : m.c.class}` }));
@@ -412,6 +439,8 @@
     if (mode === 'classic') {
       const sym = { correct: '🟩', partial: '🟨', wrong: '⬛' };
       body = g.guesses.map(n => COLUMNS.map(col => sym[compare(col.key, BY_NAME.get(n), target)]).join('')).join('\n');
+    } else if (mode === 'portrait') {
+      body = g.won ? '🖼️' + g.guesses.map(n => n === g.target ? '🟩' : '⬛').join('') : '💀 Stumped';
     } else {
       const clue = Math.min(g.guesses.length, (target.riddle || []).length);
       body = g.won ? `🧩 Solved on clue ${clue}/${(target.riddle || []).length}` : '💀 Stumped';
@@ -439,7 +468,7 @@
   function openStats() {
     const body = $('#stats-body');
     body.replaceChildren();
-    for (const [k, label] of [['classic:daily', 'Classic · Daily'], ['riddle:daily', 'Riddle · Daily'], ['classic:endless', 'Classic · Endless'], ['riddle:endless', 'Riddle · Endless']]) {
+    for (const [k, label] of [['classic:daily', 'Classic · Daily'], ['riddle:daily', 'Riddle · Daily'], ['portrait:daily', 'Portrait · Daily'], ['classic:endless', 'Classic · Endless'], ['riddle:endless', 'Riddle · Endless'], ['portrait:endless', 'Portrait · Endless']]) {
       const s = store.stats[k] || { played: 0, won: 0, streak: 0, best: 0, dist: {} };
       const sec = el('div', { class: 'stats-mode' }, el('h3', { text: label }));
       const grid = el('div', { class: 'stats-grid' });
@@ -472,10 +501,10 @@
     const shown = CHARS.filter(c => (tierSel === 'all' || String(c.tier) === tierSel) &&
       (!q || norm([c.name, ...(c.aliases || []), c.race, c.class, c.role, ...c.factions, ...c.regions].join(' ')).includes(q)));
     const frag = document.createDocumentFragment();
-    shown.slice(0, 400).forEach(c => frag.append(el('div', { class: 'bchar' },
+    shown.slice(0, 400).forEach(c => frag.append(el('div', { class: 'bchar' }, avatar(c), el('div', {},
       el('div', { class: 'bn', text: c.name }),
       el('div', { class: 'bm', text: `${c.gender} · ${c.race} · ${c.class === 'None' ? c.type : c.class}` }),
-      el('div', { class: 'bm', text: `${c.role} · ${fmt('regions', c)} · ${fmt('acts', c)}` }))));
+      el('div', { class: 'bm', text: `${c.role} · ${fmt('regions', c)} · ${fmt('acts', c)}` })))));
     list.append(frag);
     if (shown.length > 400) list.append(el('div', { class: 'bm', text: `…and ${shown.length - 400} more. Narrow the filter to see them.` }));
     $('#browse-count').textContent = `(${shown.length} of ${CHARS.length})`;

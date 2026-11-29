@@ -4,10 +4,12 @@
 Usage:
   python3 scripts/build_data.py --fetch   # download fresh wiki data into .cache/
   python3 scripts/build_data.py           # rebuild from .cache/
+  python3 scripts/build_data.py --portraits  # also download missing portraits into img/p/
 
 Hand-written riddles and fixes in data/overrides.json are merged on top.
 """
-import json, re, sys, os, collections, urllib.request, urllib.parse
+import json, re, sys, os, io, hashlib, collections, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, '.cache')
@@ -50,6 +52,53 @@ def fetch():
         print(f'fetched {len(pages)}/{len(titles)}', file=sys.stderr)
     json.dump(cats, open(os.path.join(CACHE, 'cats.json'), 'w'))
     json.dump(pages, open(os.path.join(CACHE, 'pages.json'), 'w'))
+
+
+# ---------------------------------------------------------------- portraits
+PORTRAIT_DIR = os.path.join(ROOT, 'img', 'p')
+PORTRAIT_SIZE = 128
+
+
+def portrait_path(cid):
+    return 'img/p/' + hashlib.sha1(cid.encode()).hexdigest()[:12] + '.webp'
+
+
+def fetch_portraits(wanted):
+    """wanted: {character id: wiki file name}. Downloads thumbnails that are not on disk yet."""
+    from PIL import Image
+    os.makedirs(PORTRAIT_DIR, exist_ok=True)
+    todo = {cid: f for cid, f in wanted.items() if not os.path.exists(os.path.join(ROOT, portrait_path(cid)))}
+    files = sorted(set(todo.values()))
+    urls = {}
+    for i in range(0, len(files), 50):
+        d = api({'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': str(PORTRAIT_SIZE * 2),
+                 'titles': '|'.join('File:' + f for f in files[i:i + 50])}, post=True)
+        norm = {n['to']: n['from'] for n in d['query'].get('normalized', [])}
+        for pg in d['query']['pages'].values():
+            if 'imageinfo' in pg:
+                ii = pg['imageinfo'][0]
+                urls[norm.get(pg['title'], pg['title'])[5:]] = ii.get('thumburl') or ii['url']
+    print(f'portraits: {len(todo)} to fetch, {len(urls)}/{len(files)} files resolved', file=sys.stderr)
+
+    def one(item):
+        cid, f = item
+        url = urls.get(f)
+        if not url: return False
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+            im = Image.open(io.BytesIO(raw)).convert('RGBA')
+            w, h = im.size; side = min(w, h)
+            im = im.crop(((w - side) // 2, 0, (w - side) // 2 + side, side))  # square, keep the face (top)
+            im = im.resize((PORTRAIT_SIZE, PORTRAIT_SIZE), Image.LANCZOS)
+            im.save(os.path.join(ROOT, portrait_path(cid)), 'WEBP', quality=78, method=6)
+            return True
+        except Exception as e:
+            print(f'  failed {cid}: {e}', file=sys.stderr)
+            return False
+
+    with ThreadPoolExecutor(6) as ex:
+        ok = sum(ex.map(one, todo.items()))
+    print(f'portraits: saved {ok}', file=sys.stderr)
 
 
 # ---------------------------------------------------------------- parsing
@@ -353,6 +402,7 @@ def build():
             'factions': factions(pcats) or ['None'], 'regions': regs or ['Unknown'],
             'acts': acts, 'title': ib.get('title', '')[:80],
             'clue': redact(first_sentences(desc, 2), name_bits)[:320],
+            '_portrait': (ib.get('portrait') or ib.get('in game') or ib.get('model') or '').split(' / ')[0].strip(),
             '_score': score, '_generic': bool(generic),
         })
 
@@ -381,6 +431,11 @@ def build():
         hand = riddles.get(c['id'])
         c['riddle'] = hand if hand and len(hand) == 4 else auto_riddle(c)
         c['handwritten'] = bool(hand and len(hand) == 4)
+    if '--portraits' in sys.argv:
+        fetch_portraits({c['id']: c['_portrait'] for c in chars if c['_portrait']})
+    for c in chars:
+        c['img'] = portrait_path(c['id']) if os.path.exists(os.path.join(ROOT, portrait_path(c['id']))) else None
+        c.pop('_portrait')
     for c in chars:
         o = overrides.get(c['id']) or overrides.get(c['name'])
         if o: c.update(o)
