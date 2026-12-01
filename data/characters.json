@@ -1,36 +1,5 @@
 [
  {
-  "id": "'Barnabus'",
-  "name": "'Barnabus'",
-  "aliases": [],
-  "gender": "Male",
-  "race": "Gnoll",
-  "type": "Humanoid",
-  "class": "None",
-  "role": "NPC",
-  "factions": [
-   "None"
-  ],
-  "regions": [
-   "Moonrise Towers"
-  ],
-  "acts": [
-   2
-  ],
-  "title": "",
-  "clue": "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3.",
-  "tier": 2,
-  "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a gnoll.",
-   "Look for him in Moonrise Towers, in Act 2.",
-   "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3."
-  ],
-  "handwritten": false,
-  "quotes": [],
-  "img": "img/p/4645def0bf4f.webp"
- },
- {
   "id": "'Bigmouth' Thimsen",
   "name": "'Bigmouth' Thimsen",
   "aliases": [],
@@ -171,43 +140,6 @@
   "img": "img/p/b579a3425ac4.webp"
  },
  {
-  "id": "Jaheira (doppelganger)",
-  "name": "'Jaheira'",
-  "aliases": [
-   "Gozz",
-   "Jaheira (doppelganger)"
-  ],
-  "gender": "Other",
-  "race": "Doppelganger",
-  "type": "Monstrosity",
-  "class": "None",
-  "role": "NPC",
-  "factions": [
-   "None"
-  ],
-  "regions": [
-   "Counting House",
-   "Undercity"
-  ],
-  "acts": [
-   3
-  ],
-  "title": "High Harper of Baldur's Gate",
-  "clue": "[?], disguised as '[?] ' in-game, is a doppelganger pretending to be [?] to fool tadpoled Minsc into obedience.",
-  "tier": 2,
-  "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "They are a doppelganger.",
-   "Look for them in the Counting House, in Act 3.",
-   "[?], disguised as '[?] ' in-game, is a doppelganger pretending to be [?] to fool tadpoled Minsc into obedience."
-  ],
-  "handwritten": false,
-  "quotes": [
-   "Enough. You will show the Stone Lord proper respect. And you will return to the Guildhall and do as we have paid you to."
-  ],
-  "img": "img/p/0afcbc87fb18.webp"
- },
- {
   "id": "'Logs' Odoolan",
   "name": "'Logs' Odoolan",
   "aliases": [],
@@ -345,68 +277,6 @@
    "Well, some spirits do communicate in a rather obtuse manner."
   ],
   "img": "img/p/132f1d12bb80.webp"
- },
- {
-  "id": "'Timothy'",
-  "name": "'Timothy'",
-  "aliases": [],
-  "gender": "Male",
-  "race": "Gnoll",
-  "type": "Humanoid",
-  "class": "None",
-  "role": "NPC",
-  "factions": [
-   "None"
-  ],
-  "regions": [
-   "Moonrise Towers"
-  ],
-  "acts": [
-   2
-  ],
-  "title": "",
-  "clue": "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3.",
-  "tier": 3,
-  "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a gnoll.",
-   "Look for him in Moonrise Towers, in Act 2.",
-   "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3."
-  ],
-  "handwritten": false,
-  "quotes": [],
-  "img": "img/p/9fcfe136b5ab.webp"
- },
- {
-  "id": "'Tomelia'",
-  "name": "'Tomelia'",
-  "aliases": [],
-  "gender": "Other",
-  "race": "Gnoll",
-  "type": "Humanoid",
-  "class": "None",
-  "role": "NPC",
-  "factions": [
-   "None"
-  ],
-  "regions": [
-   "Moonrise Towers"
-  ],
-  "acts": [
-   2
-  ],
-  "title": "",
-  "clue": "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3.",
-  "tier": 3,
-  "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "They are a gnoll.",
-   "Look for them in Moonrise Towers, in Act 2.",
-   "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3."
-  ],
-  "handwritten": false,
-  "quotes": [],
-  "img": "img/p/594bacde32c7.webp"
  },
  {
   "id": "'Zinfandel' Gorse",
@@ -3936,6 +3806,37 @@
    "I'd kiss you, but neither of us deserves that."
   ],
   "img": "img/p/39ec9e88e3e2.webp"
+ },
+ {
+  "id": "'Barnabus'",
+  "name": "Barnabus",
+  "aliases": [],
+  "gender": "Male",
+  "race": "Gnoll",
+  "type": "Humanoid",
+  "class": "None",
+  "role": "NPC",
+  "factions": [
+   "None"
+  ],
+  "regions": [
+   "Moonrise Towers"
+  ],
+  "acts": [
+   2
+  ],
+  "title": "",
+  "clue": "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3.",
+  "tier": 2,
+  "riddle": [
+   "A figure on your journey, sworn to no banner.",
+   "He is a gnoll.",
+   "Look for him in Moonrise Towers, in Act 2.",
+   "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3."
+  ],
+  "handwritten": false,
+  "quotes": [],
+  "img": "img/p/4645def0bf4f.webp"
  },
  {
   "id": "Barnz",
@@ -34166,6 +34067,7 @@
   ],
   "title": "High Harper of Baldur's Gate",
   "clue": "[?] is a recruitable Companion in Baldur's Gate 3. She is a half-elven druid, harper, and a returning character from previous Baldur's Gate games.",
+  "twin": "Jaheira (doppelganger)",
   "tier": 1,
   "riddle": [
    "An old friend of the story, with a staff, a temper, and a past that follows her.",
@@ -34181,6 +34083,44 @@
    "This is meant to be Balthazar - a Bhaalspawn we faced in years past. The 'artist' did not think much of him."
   ],
   "img": "img/p/091c570452fd.webp"
+ },
+ {
+  "id": "Jaheira (doppelganger)",
+  "name": "Jaheira (doppelganger)",
+  "aliases": [
+   "Gozz",
+   "Jaheira (doppelganger)"
+  ],
+  "gender": "Other",
+  "race": "Doppelganger",
+  "type": "Monstrosity",
+  "class": "None",
+  "role": "NPC",
+  "factions": [
+   "None"
+  ],
+  "regions": [
+   "Counting House",
+   "Undercity"
+  ],
+  "acts": [
+   3
+  ],
+  "title": "High Harper of Baldur's Gate",
+  "clue": "[?], disguised as '[?] ' in-game, is a doppelganger pretending to be [?] to fool tadpoled Minsc into obedience.",
+  "twin": "Jaheira",
+  "tier": 2,
+  "riddle": [
+   "A figure on your journey, sworn to no banner.",
+   "They are a doppelganger.",
+   "Look for them in the Counting House, in Act 3.",
+   "[?], disguised as '[?] ' in-game, is a doppelganger pretending to be [?] to fool tadpoled Minsc into obedience."
+  ],
+  "handwritten": false,
+  "quotes": [
+   "Enough. You will show the Stone Lord proper respect. And you will return to the Guildhall and do as we have paid you to."
+  ],
+  "img": "img/p/0afcbc87fb18.webp"
  },
  {
   "id": "Janina",
@@ -60132,6 +60072,37 @@
   "img": "img/p/80e12ba00345.webp"
  },
  {
+  "id": "'Timothy'",
+  "name": "Timothy",
+  "aliases": [],
+  "gender": "Male",
+  "race": "Gnoll",
+  "type": "Humanoid",
+  "class": "None",
+  "role": "NPC",
+  "factions": [
+   "None"
+  ],
+  "regions": [
+   "Moonrise Towers"
+  ],
+  "acts": [
+   2
+  ],
+  "title": "",
+  "clue": "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3.",
+  "tier": 3,
+  "riddle": [
+   "A figure on your journey, sworn to no banner.",
+   "He is a gnoll.",
+   "Look for him in Moonrise Towers, in Act 2.",
+   "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3."
+  ],
+  "handwritten": false,
+  "quotes": [],
+  "img": "img/p/9fcfe136b5ab.webp"
+ },
+ {
   "id": "Tina Two-Thumbs",
   "name": "Tina Two-Thumbs",
   "aliases": [],
@@ -60372,6 +60343,37 @@
    "Now to render it down..."
   ],
   "img": "img/p/a03a54d31197.webp"
+ },
+ {
+  "id": "'Tomelia'",
+  "name": "Tomelia",
+  "aliases": [],
+  "gender": "Other",
+  "race": "Gnoll",
+  "type": "Humanoid",
+  "class": "None",
+  "role": "NPC",
+  "factions": [
+   "None"
+  ],
+  "regions": [
+   "Moonrise Towers"
+  ],
+  "acts": [
+   2
+  ],
+  "title": "",
+  "clue": "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3.",
+  "tier": 3,
+  "riddle": [
+   "A figure on your journey, sworn to no banner.",
+   "They are a gnoll.",
+   "Look for them in Moonrise Towers, in Act 2.",
+   "'[?] ' is a gnoll who works in the kitchen in Moonrise Towers during Act Two of Baldur's Gate 3."
+  ],
+  "handwritten": false,
+  "quotes": [],
+  "img": "img/p/594bacde32c7.webp"
  },
  {
   "id": "Tongs Stoneheart",

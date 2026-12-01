@@ -518,6 +518,11 @@ def build():
             '_score': score, '_generic': bool(generic),
         })
 
+    # Names wrapped entirely in quotes ('Jaheira') read as the real character; drop the quotes.
+    for c in chars:
+        m = re.fullmatch(r"['\u2018\u201c\"](.+?)['\u2019\u201d\"]", c['name'])
+        if m: c['name'] = m.group(1)
+
     # Disambiguate duplicate display names.
     counts = collections.Counter(c['name'] for c in chars)
     for c in chars:
@@ -525,6 +530,14 @@ def build():
             c['name'] = c['id']
     counts = collections.Counter(c['name'] for c in chars)
     chars = [c for c in chars if not (counts[c['name']] > 1 and c['_generic'])]
+
+    # A doppelganger wearing a real character's face is that character's "twin": identical portrait.
+    by_id = {c['id']: c for c in chars}
+    for c in chars:
+        m = re.fullmatch(r'(.+) \(doppelganger\)', c['id'])
+        if m and m.group(1) in by_id:
+            c['twin'] = by_id[m.group(1)]['name']
+            by_id[m.group(1)]['twin'] = c['name']
 
     # Tiers: 1 iconic, 2 notable, 3 everyone.
     ranked = sorted([c for c in chars if not c['_generic']], key=lambda c: -c['_score'])

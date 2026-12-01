@@ -4,7 +4,7 @@ A daily Baldur's Gate 3 character guessing game: Wordle-style, with the **whole 
 
 ## Modes
 
-- **Classic**: guess a character and compare attributes. The columns are Gender, Race, Creature type, Class, Role, Faction, Region and Acts. Green means a match. Amber means partial: overlapping factions, regions or acts, or a related race.
+- **Classic**: guess a character and compare attributes. The columns are Gender, Race, Creature type, Class, Role, Faction, Region and First act (the act you first meet them in, with a later/earlier arrow when it's wrong). Green means a match. Amber means partial: overlapping factions or regions, or a related race.
 - **Riddle**: name the character from a clue. Each wrong guess reveals a clearer one.
 - **Quote**: name who said a line of in-game dialogue. Lines that give the game away are filtered out: ones with the speaker's name or title, their catchphrases, or names tightly tied to them. The least telling line comes first, each wrong guess reveals another, then hints about who and where.
 - **Portrait**: name the character from a zoomed-in crop of their portrait. It starts in black and white and widens with every wrong guess.

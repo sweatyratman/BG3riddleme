@@ -5,6 +5,7 @@
   const sortKey = n => n.replace(/^[^A-Za-z0-9]+/, '');
   const CHARS = (window.BG3_CHARACTERS || []).slice().sort((a, b) => sortKey(a.name).localeCompare(sortKey(b.name)));
   const BY_NAME = new Map(CHARS.map(c => [c.name, c]));
+  CHARS.forEach(c => { c.first = Math.min(...c.acts); });  // the act you first meet them in
   const LAUNCH_DAY = Math.floor(Date.UTC(2026, 10, 29) / 86400000); // puzzle #1
   const STORE_KEY = 'riddle-me-tav:v1';
 
@@ -16,7 +17,7 @@
     { key: 'role', label: 'Role' },
     { key: 'factions', label: 'Faction' },
     { key: 'regions', label: 'Region' },
-    { key: 'acts', label: 'Acts' },
+    { key: 'first', label: 'First act' },
   ];
   const POOLS = {
     iconic: { label: 'Iconic', test: c => c.tier === 1 },
@@ -110,10 +111,14 @@
   const LIST_KEYS = new Set(['acts', 'factions', 'regions']);
   const fmt = (key, c) => {
     const v = c[key];
+    if (key === 'first') return 'Act ' + v;
     if (key === 'acts') return v.length === 3 ? 'Acts 1–3' : (v.length === 1 ? 'Act ' : 'Acts ') + v.join(' & ');
     if (Array.isArray(v)) return v.slice(0, 3).join(' / ');
     return v == null || v === '' ? 'None' : String(v);
   };
+
+  // A guess is right if it is the answer, or (Portrait mode only) a doppelganger wearing the answer's face.
+  const isMatch = (name, answer) => name === answer || (mode === 'portrait' && (BY_NAME.get(name) || {}).twin === answer);
 
   function compare(key, guess, target) {
     const g = guess[key], t = target[key];
@@ -257,7 +262,7 @@
         ? el('div', { class: 'hint' }, 'Lore: ', el('b', { text: target.clue || r[3] || '' }))
         : el('div', { class: 'hint', text: `Lore hint in ${8 - n} guess${8 - n === 1 ? '' : 'es'}` }));
     } else if (mode !== 'quote' && g.guesses.length >= 4) {
-      hb.append(el('div', { class: 'hint' }, 'Extra hint: ', el('b', { text: `${target.gender} ${target.race}${target.class === 'None' ? '' : ' ' + target.class}, ${fmt('acts', target)}` })));
+      hb.append(el('div', { class: 'hint' }, 'Extra hint: ', el('b', { text: `${target.gender} ${target.race}${target.class === 'None' ? '' : ' ' + target.class}, first met in ${fmt('first', target)}` })));
       if (g.guesses.length >= 6 && target.clue) hb.append(el('div', { class: 'hint' }, 'Lore: ', el('b', { text: target.clue })));
     }
 
@@ -279,7 +284,7 @@
       board.className = 'chips';
       board.style.cssText = '';
       [...g.guesses].reverse().forEach(name => {
-        const ok = name === g.target;
+        const ok = isMatch(name, g.target);
         board.append(el('span', { class: 'chip ' + (ok ? 'correct' : 'wrong') }, avatar(BY_NAME.get(name), 'sm'), (ok ? '✓ ' : '✗ ') + name));
       });
       return;
@@ -299,6 +304,9 @@
         const res = compare(col.key, c, target);
         const cell = el('div', { class: `cell ${res}`, title: `${col.label}: ${fmt(col.key, c)}` },
           el('span', { class: 'lbl', text: col.label }), el('span', { class: 'val', text: fmt(col.key, c) }));
+        if (col.key === 'first' && res === 'wrong') {  // which way to look
+          cell.append(el('span', { class: 'dir', text: target.first > c.first ? '▲ later' : '▼ earlier' }));
+        }
         cell.style.animationDelay = rowIdx === 0 && animateFirst ? `${i * 90}ms` : '0ms';
         if (rowIdx !== 0 || !animateFirst) cell.style.animation = 'none';
         row.append(cell);
@@ -350,7 +358,7 @@
     if (!c) { shake(); toast('Pick a character from the list'); return; }
     if (g.guesses.includes(name)) { shake(); toast('Already guessed'); return; }
     g.guesses.push(name);
-    if (name === g.target) {
+    if (isMatch(name, g.target)) {
       g.done = true; g.won = true;
       recordResult(true, g.guesses.length);
     }
@@ -466,7 +474,7 @@
     const steps = (c.quotes || []).slice(0, 3).map(text => ({ kind: 'quote', text }));
     const cls = c.class === 'None' ? '' : ' ' + c.class.toLowerCase();
     steps.push({ kind: 'hint', label: 'Who', text: `A ${c.gender === 'Other' ? '' : c.gender.toLowerCase() + ' '}${c.race.toLowerCase()}${cls}` });
-    steps.push({ kind: 'hint', label: 'Where', text: `${fmt('regions', c)}, ${fmt('acts', c)}` });
+    steps.push({ kind: 'hint', label: 'Where', text: `${fmt('regions', c)}, first met in ${fmt('first', c)}` });
     return steps;
   }
 
@@ -477,10 +485,10 @@
       const sym = { correct: '🟩', partial: '🟨', wrong: '⬛' };
       body = g.guesses.map(n => COLUMNS.map(col => sym[compare(col.key, BY_NAME.get(n), target)]).join('')).join('\n');
     } else if (mode === 'portrait') {
-      body = g.won ? '🖼️' + g.guesses.map(n => n === g.target ? '🟩' : '⬛').join('') : '💀 Stumped';
+      body = g.won ? '🖼️' + g.guesses.map(n => isMatch(n, g.target) ? '🟩' : '⬛').join('') : '💀 Stumped';
     } else if (mode === 'quote') {
       const steps = quoteSteps(target), at = Math.min(g.guesses.length, steps.length);
-      body = g.won ? `💬 ${at <= steps.filter(x => x.kind === 'quote').length ? `Named on line ${at}` : 'Named after the hints'}` + ' ' + g.guesses.map(n => n === g.target ? '🟩' : '⬛').join('') : '💀 Stumped';
+      body = g.won ? `💬 ${at <= steps.filter(x => x.kind === 'quote').length ? `Named on line ${at}` : 'Named after the hints'}` + ' ' + g.guesses.map(n => isMatch(n, g.target) ? '🟩' : '⬛').join('') : '💀 Stumped';
     } else {
       const clue = Math.min(g.guesses.length, (target.riddle || []).length);
       body = g.won ? `🧩 Solved on clue ${clue}/${(target.riddle || []).length}` : '💀 Stumped';
