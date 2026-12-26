@@ -1063,7 +1063,7 @@
   ],
   "title": "",
   "clue": "[?] is in the Lower City Sewers of Baldur's Gate in Act Three.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Beneath the grand streets, someone with arcane blood in their veins keeps to the dark and the damp.",
    "A half-elf whose magic is inborn rather than studied, found where the city's waste runs.",
@@ -1475,7 +1475,7 @@
   ],
   "title": "Flood Tide / Wavemistress of Umberlee",
   "clue": "Flood Tide [?] is the Flood Tide of the Water Queen's House temple in the Lower City of Baldur's Gate.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "She commands the tides in a temple where the sea's cruel mistress is honored, not loved.",
    "A priestess who rose to the top of a faith that is feared by sailors and the drowned.",
@@ -1711,7 +1711,7 @@
   ],
   "title": "Novice of the Absolute",
   "clue": "[?] is a NPC novice of the Absolute in Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Faith in a power without a face has sent him tramping through the wilds, hunting survivors.",
    "He and two fellow believers are looking for those who fell from the sky with a weapon in mind.",
@@ -2903,14 +2903,14 @@
   ],
   "title": "",
   "clue": "[?] is a Flaming Fist abed in Last Light Inn, unresponsive, and singing about Thaniel during Act Two of Baldur's Gate 3.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, bound up with Flaming Fist.",
-   "He is a human.",
-   "Look for him in the Shadow-Cursed Lands, in Act 2.",
-   "[?] is a Flaming Fist abed in Last Light Inn, unresponsive, and singing about Thaniel during Act Two of Baldur's Gate 3."
+   "He sings of a friend nobody else remembers.",
+   "His body escaped the shadows, but his mind lagged behind.",
+   "A tune on a lute can wake him at Last Light Inn.",
+   "The Flaming Fist in a sickbed who keeps singing about Thaniel."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "Know that my heart is full and happy, and I am grateful for my last moments. Do visit some day. And if you have time to stop by an old Flaming Fist's grave, I know I'd love to see you."
   ],
@@ -3385,7 +3385,7 @@
   ],
   "title": "",
   "clue": "[?] is a shopkeeper of the Felogyr's Fireworks workshop in the Lower City Baldur's Gate, during Act Three.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Bang, whiz and a careful hand: his craft is to make gunpowder look like art.",
    "A shopkeeper who sells light and noise to a crowd that can afford neither danger nor quiet.",
@@ -3926,7 +3926,7 @@
   ],
   "title": "",
   "clue": "[?] is a High Half-Elf adventurer travelling with Aradin Beno and Remira in Act One of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A third wheel who tags along behind braver companions in the hunt for a prize.",
    "He is more mage than brawler, and part of a trio that chased a legend into the wilderness.",
@@ -4033,7 +4033,7 @@
   ],
   "title": "",
   "clue": "This [?] is a special form available to Astarion during the epilogue when certain story conditions have been met.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "The sky keeps its secrets, and some who walk by night would trade a lot to fly free.",
    "A shape that comes only to someone who has earned the right to wear it at the end.",
@@ -4889,7 +4889,7 @@
   ],
   "title": "",
   "clue": "[?] is one of the tiefling refugees seeking shelter at the Emerald Grove in Act One of Baldur's Gate 3. She is married to Danis.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "She fled a burning city and now needs only to hold on to the person she loves.",
    "One of the families in a crowded camp that wants nothing but a roof and a safe night.",
@@ -5894,14 +5894,14 @@
   ],
   "title": "Commander of the Flaming Fist Headquarters",
   "clue": "[?] is a high-ranking [?] of the Flaming Fist - often answering directly to Duke Ulder Ravengard himself - and the niece of Duke Dillard [?].",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, bound up with Flaming Fist.",
-   "She is a human who walks the path of the fighter.",
-   "Look for her in the Basilisk Gate Barracks, in Act 3.",
-   "[?] is a high-ranking [?] of the Flaming Fist - often answering directly to Duke Ulder Ravengard himself - and the niece of Duke Dillard [?]."
+   "Rank came with a famous uncle and a complicated chain of command.",
+   "She has served in jungles far from the city she protects.",
+   "You find her at the Basilisk Gate Barracks in Act Three.",
+   "The senior Flaming Fist officer who is Duke Dillard's niece."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [],
   "img": "img/p/8b987b938d96.webp"
  },
@@ -7488,7 +7488,7 @@
   ],
   "title": "Trader",
   "clue": "[?] is a trader in the Zhentarim Basement in Act One of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He peddles the goods of a shadowy trading company from a hole in the ground.",
    "A cheerful face behind a counter in a cellar hides the sharp trade network he belongs to.",
@@ -7940,7 +7940,7 @@
   ],
   "title": "Novice of the Absolute",
   "clue": "[?] is a NPC novice of the Absolute in Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "She follows a power she has never seen, in the hope that it will reward her faith.",
    "One of three seekers walking the wilds, convinced that a weapon waits to be found.",
@@ -11781,14 +11781,14 @@
   ],
   "title": "Mayrina's Husband",
   "clue": "[?] is the deceased husband of Mayrina and is in a coffin behind the Riverside Teahouse in Act One of Baldur's Gate 3.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a zombie.",
-   "Look for him in the Sunlit Wetlands, in Act 1.",
-   "[?] is the deceased husband of Mayrina and is in a coffin behind the Riverside Teahouse in Act One of Baldur's Gate 3."
+   "Death did part them, but she would not accept it.",
+   "A bargain was struck over his coffin, with a baby as the price.",
+   "He lies behind the Riverside Teahouse until a certain wand is used.",
+   "Mayrina's husband, who comes back as a zombie."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [],
   "img": "img/p/6b1beff4714e.webp"
  },
@@ -12684,14 +12684,14 @@
   ],
   "title": "",
   "clue": "[?] is a Vampire Spawn enslaved to Cazador, and one of Astarion's siblings.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "They are a vampire spawn.",
-   "Look for them in Wyrm's Crossing, in Act 3.",
-   "[?] is a Vampire Spawn enslaved to Cazador, and one of Astarion's siblings."
+   "She studied healing in life and seeks a cure in undeath.",
+   "A physician once, now bound to a master beneath a palace.",
+   "You can meet her with her brother at Fraygo's Flophouse.",
+   "Astarion's vampire spawn sister who used to be a doctor."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "Oh, I'm sure he has plans. But I wouldn't dare guess at them.",
    "Haven't we lingered long enough? We should return for the ceremony.",
@@ -15080,7 +15080,7 @@
   ],
   "title": "Initiate of the Living Library",
   "clue": "[?] is a petrified drow wizard in the Underdark, west of the Selûnite Outpost.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He stopped mid-spell and has been waiting a long time for the next word.",
    "A wizard from a dark people whose last gesture is now permanent.",
@@ -15651,7 +15651,7 @@
   ],
   "title": "",
   "clue": "[?] is a serial killer in the Lower City of Baldur's Gate seeking to gain the Bhaalist title of Unholy Assassin by impressing the Murder Tribunal.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A killer's vanity: he does not want to be caught so much as be acknowledged.",
    "He is trying to impress those who judge murderers, because he wants a certain title.",
@@ -16991,7 +16991,7 @@
   ],
   "title": "True Soul of the Absolute",
   "clue": "[?] is a True Soul of the Absolute. He was searching the Wilderness with Andrick and Brynna for survivors of the Nautiloid Wreck to locate a weapon.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He believes he was chosen, and he is searching for a weapon that fell from the sky.",
    "A dwarf with true faith and a shortage of patience, standing at the head of three seekers.",
@@ -17161,7 +17161,7 @@
   ],
   "title": "",
   "clue": "[?] leads a group of duergar mercenaries in Grymforge during Act One of Baldur's Gate 3. The group was hired by True Soul Nere to perform excavations.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Hired muscle in a place where hammers once sang, he works for the highest bidder.",
    "Steel-clad and cold, he knows that excavation can pay well, so long as no one asks why.",
@@ -18251,7 +18251,7 @@
   ],
   "title": "",
   "clue": "[?] is a brass dragonborn trader in Rivington during Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Her scales shine as bright as the wares she sells, and her stories are as long as her name.",
    "A scaled merchant who has come to Rivington with something to sell.",
@@ -18577,7 +18577,7 @@
   ],
   "title": "Death's Gatekeeper",
   "clue": "[?], also referred to as [?], is a character who can be encountered in the Undercity Ruins area of Baldur's Gate 3, during Act Three.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "The dead do not always stay silent, especially those who died holding a grudge.",
    "His end came by a blade, and a god of murder remains his lord.",
@@ -19022,7 +19022,7 @@
   ],
   "title": "Goblin Boss",
   "clue": "[?] leads a gang of goblins at Blighted Village in Act One of Baldur's Gate 3. He has tied a deep gnome to the blade of a windmill for his own entertainment.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Cruelty is his sense of humor, and a windmill is his stage.",
    "He takes pleasure in amusing himself with captives, and his gang laughs on cue.",
@@ -19055,7 +19055,7 @@
   ],
   "title": "The Stern Librarian",
   "clue": "[?] is a dead Dwarf whose corpse is in Wyrm's Crossing in Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Her story is told only by what she left behind, and by the things that others took.",
    "A traveler who went no further than the road allowed.",
@@ -19159,7 +19159,7 @@
   ],
   "title": "",
   "clue": "[?] is a hostile male drow wizard located in the Dread Hollow area of the Underdark during Act One of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He has been left behind by everyone who mattered, and his temper shows it.",
    "A scholar of magic who now defends a lonely corner of the dark with spells.",
@@ -21876,7 +21876,7 @@
   ],
   "title": "",
   "clue": "[?] is a human fighter and a member of the Flaming Fist. He is in the Lower City in Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "One of the city's keepers of order, doing his best in a hard season.",
    "He wears the livery of a company of soldiers that is part law, part mercenary.",
@@ -22716,7 +22716,7 @@
   ],
   "title": "",
   "clue": "[?] is a gnome wizard and a member of the Flaming Fist. He can be found in the Wyrm's Rock Fortress in Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A gnome with a wand and a uniform that is a little too big for the job.",
    "He serves the city's soldiers and keeps a fortress in order with spellcraft.",
@@ -22894,7 +22894,7 @@
   ],
   "title": "",
   "clue": "[?] is a human fighter and a member of the Flaming Fist. He is in Rivington in Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He keeps watch in a farmhouse that was taken over in a time of crisis.",
    "A soldier at a post that used to be a farmer's building, in a town with more refugees than beds.",
@@ -23314,7 +23314,7 @@
   ],
   "title": "",
   "clue": "[?] is a human Flaming Fist at the Last Light Inn in Act Two of Baldur's Gate 3. He can help the party during the Assault on Moonrise Towers.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Bound by duty and cut by the loss of a command, he lends his blade to a fight he did not start.",
    "He is a soldier who stands with the inn's defenders when the towers fall.",
@@ -25945,7 +25945,7 @@
   ],
   "title": "Garrison of Wyrm's Crossing",
   "clue": "[?] is a human cleric and a member of the Flaming Fist. She guards the South Span Checkpoint between Rivington and Wyrm's Crossing during Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "She makes sure no one crosses the bridge without a good reason or a good lie.",
    "One soldier of many, who tells you where the path ends, and holds the line.",
@@ -26497,7 +26497,7 @@
   ],
   "title": "",
   "clue": "[?] is a gnome bandit leader looting the Overgrown Ruins in Act One of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He is small, greedy and has gathered other small, greedy folk beneath his banner.",
    "A leader of thieves who has found a ruin that seems to be full of valuables.",
@@ -27983,7 +27983,7 @@
   ],
   "title": "Novice of the Absolute",
   "clue": "[?] is a Goblin [?] in Act One of Baldur's Gate 3. He tends his makeshift shop in the main area of the Goblin Camp, selling loot from a recent raid.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Everything on his table was somebody else's yesterday.",
    "The spoils of a raid, spread on a table: the price is usually negotiable.",
@@ -28860,7 +28860,7 @@
   ],
   "title": "",
   "clue": "[?] is a tiefling in Baldur's Gate 3. He is one of the Tiefling Refugees hiding within the Emerald Grove, where he is training to become a better warrior.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He is eager to be good with a blade because he has already seen what happens to those who are not.",
    "A refugee with a sword who is training and listening for the next threat.",
@@ -29572,7 +29572,7 @@
   ],
   "title": "Paladin of Vlaakith",
   "clue": "[?] is a githyanki paladin in Knights of the Shield Hideout in Act Three of Baldur's Gate 3. She has been sent in pursuit of the Prism by Vlaakith.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Her blade is sworn to a queen and she follows a trail across the planes.",
    "A paladin whose purpose is to retrieve a stolen thing for the lich-queen.",
@@ -29922,7 +29922,7 @@
   ],
   "title": "",
   "clue": "[?] is a Harper who patrols the outskirts and main plaza of Last Light Inn during Act Two of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He walks the same patrol in a place that must stay safe, and keeps it that way.",
    "One of a company that keeps peace when others cannot.",
@@ -30170,7 +30170,7 @@
   ],
   "title": "",
   "clue": "[?] is a cheerful Harper who guards the entrance to Last Light Inn during Act Two of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A smile at the gate and a spell at the ready: kindness is the first line of defense.",
    "A friendly guard whose small stature and good cheer hide a wizard's training.",
@@ -30276,7 +30276,7 @@
   ],
   "title": "",
   "clue": "[?] is a new recruit for the Harpers, who has been looking into the recent Bhaalist activity in Baldur's Gate on Jaheira's orders.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Eager and green, he follows a trail of blood and gets nervous at the smell of it.",
    "A recruit sent on an errand that will teach him quickly what sort of world he is in.",
@@ -30482,7 +30482,7 @@
   ],
   "title": "",
   "clue": "[?] leads a small group of Harpers on patrol to the hill east of Last Light Inn during Act Two of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "She leads a few brave souls over a hill, and keeps watch for what comes from the dark.",
    "A patrol captain, with lookouts, a chain of command, and a lot of hills to cover.",
@@ -30861,7 +30861,7 @@
   ],
   "title": "",
   "clue": "[?] is a determined elven ranger and Harper patrolling the southern stairway of the docks in Last Light Inn during Act Two of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "She stands on the stairs by the water, where eyes see more than blades do.",
    "A watcher who is hard to catch off guard, and quick to notice a stranger.",
@@ -31307,14 +31307,14 @@
   ],
   "title": "Shadar-Kai Gloom Weaver",
   "clue": "[?] is a shadar-kai on the Ruined Battlefield during Act Two of Baldur's Gate 3. He gives the quest Punish the Wicked and has a Raven companion.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "Someone with wares to sell, sworn to no banner.",
-   "He is a shadar-kai who walks the path of the ranger.",
-   "Look for him in the Shadow-Cursed Lands, in Act 2.",
-   "[?] is a shadar-kai on the Ruined Battlefield during Act Two of Baldur's Gate 3. He gives the quest Punish the Wicked and has a Raven companion."
+   "He asks the dead to answer for what they did.",
+   "A pale stranger with a raven and a taste for judgement.",
+   "He wants help punishing a traitor's spirit in the Shadow-Cursed Lands.",
+   "The shadar-kai who gives you the quest Punish the Wicked."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "The murdered lie silent. The raven asks - will you be their voice?"
   ],
@@ -32585,7 +32585,7 @@
   ],
   "title": "",
   "clue": "[?] is a tiefling refugee from Elturel. He acts as a guard for the other refugees in the Emerald Grove during Act One of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He lost the walls he used to defend, and now watches over those who lost them with him.",
    "A guard whose home is gone, and whose job is to ensure that his people have a future.",
@@ -37383,14 +37383,14 @@
   ],
   "title": "",
   "clue": "[?] is a tiefling in Baldur's Gate 3. She is in the Druid Grove arguing with her siblings Rolan and Cal over whether they should help the refugees or leave.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "She is a tiefling who walks the path of the ranger.",
-   "Look for her in the Emerald Grove, in all three acts.",
-   "[?] is a tiefling in Baldur's Gate 3. She is in the Druid Grove arguing with her siblings Rolan and Cal over whether they should help the refugees or leave."
+   "In a family of three, she is the one who wants to stay and fight.",
+   "She argues for helping others while her brother argues for the road.",
+   "She is one of the prisoners held under Moonrise Towers.",
+   "The tiefling sister of Rolan and Cal."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "What's the point in blades and spells if we don't bloody use them? We should stay.",
    "Depends. How many people are dumb enough to ask?",
@@ -39136,7 +39136,7 @@
   ],
   "title": "",
   "clue": "[?] is a secret Dark Justiciar in the Gauntlet of Shar.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "His loyalty is hidden beneath a smile, and the trial is not what he claims.",
    "An elf serving Shar who hides his true allegiance from adventurers.",
@@ -39846,7 +39846,7 @@
   ],
   "title": "",
   "clue": "[?] is a human cleric and a member of the Flaming Fist. He can be found in Wyrm's Rock Fortress in Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A prayer in a fortress where soldiers swap their faith for pay.",
    "A human cleric wearing the colors of a mercenary company.",
@@ -40024,7 +40024,7 @@
   ],
   "title": "Peacekeeper",
   "clue": "[?] is a dwarven fighter and a member of the Flaming Fist in Rivington in Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A hammer for hire who keeps the peace where the road meets the city.",
    "A dwarven fighter in service of a mercenary company.",
@@ -42281,7 +42281,7 @@
   ],
   "title": "",
   "clue": "",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A guardian that is no longer quite alive, haunting the mines.",
    "A spectral monk bound to its place in the dwarven depths.",
@@ -45960,14 +45960,14 @@
   ],
   "title": "",
   "clue": "[?] is a Vampire Spawn enslaved to Cazador, and one of Astarion's siblings. He may appear at Fraygo's Flophouse or Cazador's Dungeon during Act Three of Baldur's Gate 3.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a vampire spawn.",
-   "Look for him in Wyrm's Crossing, in Act 3.",
-   "[?] is a Vampire Spawn enslaved to Cazador, and one of Astarion's siblings. He may appear at Fraygo's Flophouse or Cazador's Dungeon during Act Three of Baldur's Gate 3."
+   "Hunger and a cruel master have left him sour and sneering.",
+   "He was promised freedom through a rite that would consume him.",
+   "You can catch him and his sister at Fraygo's Flophouse.",
+   "The male spawn sibling of Astarion met with Dalyria."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "You don't know what my lord is capable of. You don't know his power.",
    "Just think - soon we'll feel the sun on our skin. After all this time...",
@@ -46028,7 +46028,7 @@
   ],
   "title": "",
   "clue": "[?] is one of the tiefling refugees seeking shelter at the Emerald Grove in Act One of Baldur's Gate 3. She guards the crates in the Grove's Storage shack.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Her post is boring but she grips it tightly, because crates matter.",
    "A tiefling refugee who guards supplies.",
@@ -46427,7 +46427,7 @@
   ],
   "title": "Zhentarim",
   "clue": "[?] is a rock gnome monk and Zhent working as a mercenary for the Guild and Nine-Fingers Keene. He is at the southwestern corner of the Guildhall, standing guard.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A small man with a big kick who stands where the guild asks him to.",
    "A gnome monk employed as hired muscle.",
@@ -47764,7 +47764,7 @@
   ],
   "title": "Githyanki Prodigy",
   "clue": "[?] is a Githyanki located in the Society of Brilliance Lodge in the Lower City during Act Three. He will only be there if the stolen githyanki egg was given to Lady Esther as part of the quest Steal a Githyanki Egg.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A prodigy born where no one will hold his hand, now far from home.",
    "A young githyanki who only appears if a certain egg is delivered.",
@@ -48215,14 +48215,14 @@
   ],
   "title": "",
   "clue": "[?] is a silver dragonborn singer and composer in Baldur's Gate 3. She visits the Campsite under certain circumstances if The Dark Urge is in the party.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "She is a dragonborn who walks the path of the bard.",
-   "Your paths cross, in Act 1.",
-   "[?] is a silver dragonborn singer and composer in Baldur's Gate 3. She visits the Campsite under certain circumstances if The Dark Urge is in the party."
+   "Fate only sends this performer if another has been spared.",
+   "A travelling musician who picks the worst possible campsite.",
+   "She replaces a tiefling bard in one origin's bloodiest night.",
+   "The silver dragonborn bard who can visit the Dark Urge's camp."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [],
   "img": "img/p/c4c64c501833.webp"
  },
@@ -49328,14 +49328,14 @@
   ],
   "title": "",
   "clue": "[?] is a human druid in Emerald Grove during Act One of Baldur's Gate 3. Loyal to Halsin, he is at odds with Kagha over her treatment of the tiefling refugees.",
-  "tier": 3,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a human who walks the path of the druid.",
-   "Look for him in the Emerald Grove, in Act 1.",
-   "[?] is a human druid in Emerald Grove during Act One of Baldur's Gate 3. Loyal to Halsin, he is at odds with Kagha over her treatment of the tiefling refugees."
+   "Loyal to a missing teacher, he watches a stranger take his place.",
+   "He objects to how refugees are treated under the new leadership.",
+   "You find this druid in the Emerald Grove, hoping for Halsin's return.",
+   "The human druid at odds with Kagha who rewards you for saving Halsin."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "Until Master Halsin returns, my eyes must stay on Kagha..."
   ],
@@ -53340,14 +53340,14 @@
   ],
   "title": "",
   "clue": "[?] is an Undead Vampire Spawn who is imprisoned in Cazador's Dungeon in Act Three of Baldur's Gate 3. He was seduced and delivered to Cazador by Astarion.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a vampire spawn.",
-   "Look for him in Szarr Palace, in Act 3.",
-   "[?] is an Undead Vampire Spawn who is imprisoned in Cazador's Dungeon in Act Three of Baldur's Gate 3. He was seduced and delivered to Cazador by Astarion."
+   "One tender night cost him everything that came after.",
+   "He has waited in a cell far longer than anyone should.",
+   "You find him behind bars beneath the Szarr Palace.",
+   "The imprisoned spawn whom Astarion once seduced and delivered to Cazador."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "You're the one from the tavern. You smiled and joked and got me drunk. You called me so many sweet things. My name sounded like a lyric on your tongue."
   ],
@@ -53375,7 +53375,7 @@
   ],
   "title": "",
   "clue": "[?] is a goblin stationed at the checkpoint just before the entrance to the Goblin Camp during Act One of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He wants a password, and his boredom is the real obstacle.",
    "A goblin sentry at a checkpoint.",
@@ -53476,7 +53476,7 @@
   ],
   "title": "Novice of the Absolute",
   "clue": "[?] is a duergar member of Clan Flameshade in Grymforge during Act One of Baldur's Gate 3. She has dispatched clan members to retrieve her stolen boots.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Her feet are cold and she wants them wrapped again.",
    "A duergar of a rival clan who is missing footwear.",
@@ -53808,7 +53808,7 @@
   ],
   "title": "",
   "clue": "A [?] is a type of [?] and a boss enemy in the [?] Lands of Act Two of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A heap of vine and rot that rises in lands the sun has forsaken.",
    "A plant monster mutated by dark magic.",
@@ -56121,7 +56121,7 @@
   ],
   "title": "",
   "clue": "[?] is an enslaved Ironhand deep gnome who was captured by duergar cultists. [?] toils in Grymforge during Act One of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "Chains on his wrists, hope in his heart, and a clan far away.",
    "A deep gnome forced to work for cruel masters.",
@@ -56424,7 +56424,7 @@
   ],
   "title": "",
   "clue": "[?] is a high half elven ranger and sergeant of the Zhentarim in the Guildhall, during Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A sergeant of a shady band, whose loyalty is measured in coin.",
    "A half-elven ranger commanding Zhentarim.",
@@ -58689,14 +58689,14 @@
   ],
   "title": "",
   "clue": "[?] is a Tressym, a cat-like Monstrosity. She is Gale's fluffy companion and assistant.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A face that may end up around your campfire, sworn to no banner.",
-   "They are a monstrosity.",
-   "Look for them in Rivington, in Acts 1 and 3.",
-   "[?] is a Tressym, a cat-like Monstrosity. She is Gale's fluffy companion and assistant."
+   "She keeps a brilliant man fed, scolded and more or less alive.",
+   "She once fetched enchanted trinkets to quiet a dangerous hunger.",
+   "You can find her on a rooftop in Act Three, unimpressed by the local pigeons.",
+   "The winged, talking tressym who has looked after Gale for years."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "We have a great deal of catching up to do. Eat that, wash your hands, and for the love of all that's dear, a shave. Then you can fill me in on what I've missed."
   ],
@@ -58958,14 +58958,14 @@
   ],
   "title": "",
   "clue": "[?] is an unaging nature-spirit, appearing as a tiefling child, who embodies the spirit of the Shadow-Cursed Lands in Act Two of Baldur's Gate 3.",
-  "tier": 3,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a tiefling.",
-   "Look for him in the Shadow-Cursed Lands, in Act 2.",
-   "[?] is an unaging nature-spirit, appearing as a tiefling child, who embodies the spirit of the Shadow-Cursed Lands in Act Two of Baldur's Gate 3."
+   "He looks like a child, yet he is as old as the land.",
+   "Without him, nothing green can grow again.",
+   "An archdruid steps through a portal to bring him back in Act Two.",
+   "The nature spirit Halsin rescues to lift the shadow curse."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "Soon this will be a place of sunlight and greenery again, with birdsong honouring your triumph."
   ],
@@ -59724,7 +59724,7 @@
   ],
   "title": "",
   "clue": "[?] is an undead zombie living in Vonayn's Home in the Lower City during Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "He is dead, and not at all bothered, and keeps house.",
    "A zombie who lives in a house and does business.",
@@ -61508,7 +61508,7 @@
   ],
   "title": "Avatar of Vlaakith",
   "clue": "[?] is a githyanki warlock. She is near the exit of Act Two, the Road to Baldur's Gate.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A queen's voice in a borrowed body.",
    "A githyanki warlock who speaks for a higher power.",
@@ -62096,14 +62096,14 @@
   ],
   "title": "Gur Leader",
   "clue": "[?] is the human leader of the Gur. She is in the Gur Camp in Rivington in Act Three of Baldur's Gate 3.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "She is a human who walks the path of the barbarian.",
-   "Look for her in Rivington, in Act 3.",
-   "[?] is the human leader of the Gur. She is in the Gur Camp in Rivington in Act Three of Baldur's Gate 3."
+   "She leads a wandering people who hunt what stalks the night.",
+   "Children were stolen from her camp, and she wants them back.",
+   "You meet her at a camp in Rivington in Act Three.",
+   "The leader of the Gur, who has unfinished business with Astarion."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "There's no greater or lesser, there's only evil. And it stands before me.",
    "There is nothing to forgive. It is only right to mourn.",
@@ -62782,14 +62782,14 @@
   ],
   "title": "",
   "clue": "[?], or [?], is the subject of the quest Save [?] in Act Three of Baldur's Gate 3. [?] is Lora's daughter.",
-  "tier": 3,
+  "tier": 1,
   "riddle": [
-   "A young one, sworn to no banner.",
-   "She is a human.",
-   "Look for her in the Blushing Mermaid, in Act 3.",
-   "[?], or [?], is the subject of the quest Save [?] in Act Three of Baldur's Gate 3. [?] is Lora's daughter."
+   "A mother insists she exists, and nobody believes it.",
+   "She was swallowed by a monster that wears friendly faces.",
+   "Her rescue leads beneath the Blushing Mermaid in Act Three.",
+   "Lora's little girl, taken by Auntie Ethel."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [],
   "img": "img/p/7632ef61c2a4.webp"
  },
@@ -62881,14 +62881,14 @@
   ],
   "title": "Custodian of the Hatchery",
   "clue": "[?] is a githyanki charged with the Hatchery of Crèche Y'llek in Act One of Baldur's Gate 3.",
-  "tier": 2,
+  "tier": 1,
   "riddle": [
-   "A figure on your journey, sworn to no banner.",
-   "He is a githyanki who walks the path of the fighter.",
-   "Look for him in the Rosymorn Monastery, in Act 1.",
-   "[?] is a githyanki charged with the Hatchery of Crèche Y'llek in Act One of Baldur's Gate 3."
+   "A guardian of beginnings among a people who prize endings.",
+   "He doubts that one late arrival deserves to be destroyed.",
+   "He looks after the hatchery beneath Rosymorn Monastery.",
+   "The githyanki who asks you to take an egg out of Crèche Y'llek."
   ],
-  "handwritten": false,
+  "handwritten": true,
   "quotes": [
    "You? What do you know about githyanki child-rearing?"
   ],
@@ -63216,7 +63216,7 @@
   ],
   "title": "",
   "clue": "[?] is the guardian of the Stormshore Tabernacle and a merchant whom party members can trade with.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A tiny keeper of a very big gate for the faithful.",
    "A gnome who guards a sacred sanctuary and sells wares.",
@@ -65707,7 +65707,7 @@
   ],
   "title": "",
   "clue": "[?] is a member of the City Watch in the Upper City in Act Three of Baldur's Gate 3.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A uniformed guard on a clean street, with a very small part in a very large story.",
    "An elven fighter on watch.",
@@ -67614,7 +67614,7 @@
   ],
   "title": "",
   "clue": "[?] is a seasoned human Zealot of the Absolute and officer in Act Two of Baldur's Gate 3. He is on the first floor balcony of Moonrise Towers.",
-  "tier": 1,
+  "tier": 2,
   "riddle": [
    "A veteran with a sword and dark duty, standing watch over a balcony.",
    "A seasoned human who fights for the Absolute.",

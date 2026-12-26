@@ -195,9 +195,6 @@ EXTRA_ALIASES = {
     "Karlach": ["Karlach Cliffgate"], "Wyll": ["Wyll Ravengard", "Blade of Frontiers"], "Gale": ["Gale Dekarios"],
     "Astarion": ["Astarion Ancunin"], "Owlbear Cub": ["Owlbear"], "Scratch": ["Dog"],
 }
-FORCE_ICONIC = {"Mystra", "Boo", "Lakrissa", "Lady Esther", "Nocturne", "Valeria", "Grat the Trader", "Lady Jannath",
-                "Emmeline Hallowleaf", "Arnell Hallowleaf", "Exxvikyap", "Ikaron", "Brem", "Fezzerk", "Skickpit",
-                "Lenore De Hurst", "Thrumbo", "Bex", "Ffion Goldgrind", "Kressa Bonedaughter", "Yenna"}
 
 RACE_BASE = {
     'High Elf': 'Elf', 'Wood Elf': 'Elf', 'High Half-Elf': 'Half-Elf', 'Wood Half-Elf': 'Half-Elf',
@@ -541,10 +538,14 @@ def build():
 
     # Tiers: 1 iconic, 2 notable, 3 everyone.
     ranked = sorted([c for c in chars if not c['_generic']], key=lambda c: -c['_score'])
-    for i, c in enumerate(ranked):
-        c['tier'] = 1 if (i < 150 or c['role'] in ('Origin', 'Companion', 'Boss') or c['name'] in FORCE_ICONIC) else 2 if i < 600 else 3
+    for c in chars: c['tier'] = 3
+    for c in ranked[:600]: c['tier'] = 2
+    # Iconic is hand-picked (data/iconic.json, by wiki page title): page length is a poor measure of fame.
+    iconic = {cid for ids in json.load(open(os.path.join(ROOT, 'data', 'iconic.json'))).values() for cid in ids}
+    missing = iconic - {c['id'] for c in chars}
+    if missing: sys.exit(f'data/iconic.json: unknown characters {sorted(missing)}')
     for c in chars:
-        if c['_generic']: c['tier'] = 3
+        if c['id'] in iconic: c['tier'] = 1
 
     riddles = {}
     rdir = os.path.join(ROOT, 'data', 'riddles')

@@ -473,7 +473,8 @@
   function quoteSteps(c) {
     const steps = (c.quotes || []).slice(0, 3).map(text => ({ kind: 'quote', text }));
     const cls = c.class === 'None' ? '' : ' ' + c.class.toLowerCase();
-    steps.push({ kind: 'hint', label: 'Who', text: `A ${c.gender === 'Other' ? '' : c.gender.toLowerCase() + ' '}${c.race.toLowerCase()}${cls}` });
+    const who = `${c.gender === 'Other' ? '' : c.gender.toLowerCase() + ' '}${c.race.toLowerCase()}${cls}`;
+    steps.push({ kind: 'hint', label: 'Who', text: /^[aeiou]/.test(who) ? `An ${who}` : `A ${who}` });
     steps.push({ kind: 'hint', label: 'Where', text: `${fmt('regions', c)}, first met in ${fmt('first', c)}` });
     return steps;
   }

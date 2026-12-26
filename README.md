@@ -10,8 +10,8 @@ A daily Baldur's Gate 3 character guessing game: Wordle-style, with the **whole 
 - **Portrait**: name the character from a zoomed-in crop of their portrait. It starts in black and white and widens with every wrong guess.
 - **Daily** (same answer for everyone, resets at midnight UTC) or **Endless**.
 - **Answer pools**:
-  - **Iconic** (170): companions, villains, bosses and big names.
-  - **Notable** (600): adds quest givers, traders and memorable NPCs.
+  - **Iconic** (135): companions, villains, bosses and big names, hand-picked in `data/iconic.json`.
+  - **Notable** (603): adds quest givers, traders and memorable NPCs.
   - **Everyone** (2,024): every named character.
   - Any character can be *guessed* in every pool.
 
