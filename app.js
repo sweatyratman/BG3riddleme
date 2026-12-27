@@ -370,10 +370,26 @@
     if (!g.done) input.focus();
   }
 
+  const giveUpDlg = $('#dlg-giveup');
+  const die = $('.brand .d20').cloneNode(true);
+  die.querySelector('text').textContent = '1';
+  $('#dlg-giveup .die').append(die);
+
+  function askGiveUp() {
+    if (currentGame().done) return;
+    giveUpDlg.returnValue = '';
+    giveUpDlg.showModal();
+  }
+  giveUpDlg.addEventListener('close', () => { if (giveUpDlg.returnValue === 'reveal') giveUp(); });
+  giveUpDlg.addEventListener('click', e => { // a click outside the frame cancels
+    if (e.target !== giveUpDlg) return;
+    const r = giveUpDlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) giveUpDlg.close();
+  });
+
   function giveUp() {
     const g = currentGame();
     if (g.done) return;
-    if (!confirm('Reveal the answer and end this round?')) return;
     g.done = true; g.won = false;
     recordResult(false, g.guesses.length);
     save();
@@ -467,7 +483,7 @@
     else if (e.key === 'Escape') closeSuggestions();
   });
   $('#guess-btn').addEventListener('click', pickCurrent);
-  $('#give-up').addEventListener('click', giveUp);
+  $('#give-up').addEventListener('click', askGiveUp);
 
   // ---------- share / toast ----------
   function quoteSteps(c) {

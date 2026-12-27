@@ -88,7 +88,7 @@
       </div>
       <div class="sub-actions">
         <span id="guess-counter"></span>
-        <button class="link-btn" id="give-up">Give up</button>
+        <button class="danger" id="give-up">Give up</button>
       </div>
     </section>
 
@@ -132,6 +132,16 @@
     <h3>Answer pools</h3>
     <p><b>Iconic</b> covers the companions, villains, bosses and big names. <b>Notable</b> adds hundreds of quest givers, traders and memorable NPCs. <b>Everyone</b> includes every named character on bg3.wiki. You can always guess any character, whatever the pool.</p>
     <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+
+  <dialog id="dlg-giveup" class="dlg giveup" aria-labelledby="giveup-title" aria-describedby="giveup-text">
+    <div class="die" aria-hidden="true"></div>
+    <h2 id="giveup-title">Abandon the hunt?</h2>
+    <p id="giveup-text">The answer will be revealed, and this round counts as a loss.</p>
+    <form method="dialog">
+      <button class="primary" value="stay" autofocus>Keep guessing</button>
+      <button class="danger" value="reveal">Reveal answer</button>
+    </form>
   </dialog>
 
   <dialog id="dlg-stats" class="dlg">

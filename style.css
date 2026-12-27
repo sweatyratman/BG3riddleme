@@ -246,10 +246,19 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 8px 16px 24px; f
 #suggestions mark { background: transparent; color: var(--gold-hi); font-weight: 700; }
 .sname { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
 
-.sub-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.sub-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--muted); font-size: 14px; }
 #guess-counter { font-family: Cinzel, serif; font-size: 13px; letter-spacing: .06em; }
-.link-btn { background: none; border: 0; color: var(--dim); padding: 4px; font-style: italic; text-decoration: underline dotted; }
-.link-btn:hover { color: var(--crimson-hi); }
+.danger {
+  border: 0; min-height: 46px; padding: 12px 28px; font-family: Cinzel, serif; font-weight: 700; font-size: 15px; letter-spacing: .08em;
+  color: #ffe9d6; text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0 48%, rgba(0, 0, 0, .14) 52%),
+    linear-gradient(90deg, #6e1820, #b3303e 40%, #a52a36 60%, #5c121b);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  transition: filter .15s, transform .1s;
+}
+.danger:hover { filter: brightness(1.2); }
+.danger:active { transform: translateY(1px); }
 
 /* ---------- hexagonal portraits ---------- */
 .av {
@@ -362,6 +371,14 @@ main { max-width: 1120px; width: 100%; margin: 0 auto; padding: 8px 16px 24px; f
 .dlg h3 { margin: 16px 0 4px; color: var(--gold); font-size: 15px; }
 .dlg p, .dlg li { color: #e3d6bd; }
 .dlg form { text-align: right; margin-top: 18px; }
+.giveup { width: min(440px, calc(100vw - 24px)); text-align: center; padding: 28px 26px 26px; }
+.giveup[open] { animation: rise .25s ease-out; }
+.giveup .d20 { width: 92px; height: 95px; }
+.giveup[open] .d20 { animation: roll .8s cubic-bezier(.2, .8, .3, 1); }
+.giveup h2 { margin: 10px 0 6px; }
+.giveup p { margin: 0; font-size: 17px; text-wrap: balance; }
+.giveup form { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.giveup form button { flex: 1 1 165px; min-height: 48px; padding-inline: 16px; white-space: nowrap; }
 .muted { color: var(--muted); font-size: .62em; font-family: 'Alegreya Sans', sans-serif; letter-spacing: 0; }
 
 .stats-mode { --cut: 10px; padding: 12px 14px; margin-bottom: 12px; }
